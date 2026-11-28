@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:05.932
+Este gráfico lo sirve un flujo de n8n. Vamos a construirlo, empezando por un lienzo vacío.
+
+2
+00:00:06.630 --> 00:00:13.563
+Primero, instala el nodo de la comunidad. En Settings, Community nodes, escribe n8n-nodes-silverpoint e instálalo.
+
+3
+00:00:14.560 --> 00:00:18.997
+Nuestros datos: seis meses de ventas. Un elemento por mes, con ingresos y costes.
+
+4
+00:00:19.700 --> 00:00:24.884
+Añade el nodo Silverpoint. Su lista Chart tiene cincuenta y seis gráficos, agrupados por familia.
+
+5
+00:00:25.590 --> 00:00:32.694
+Elige Bar Chart. Cada gráfico pide sus roles: el mes en X, los ingresos como valor y el coste como segunda serie.
+
+6
+00:00:33.390 --> 00:00:39.363
+Ejecuta, y el gráfico llega como un archivo SVG: un binario, listo para enviar por correo o guardar.
+
+7
+00:00:40.060 --> 00:00:45.820
+Las opciones salen del mismo catálogo: un título, una unidad, la paleta sepia, un ancho exacto.
+
+8
+00:00:46.520 --> 00:00:52.451
+Un segundo nodo dibuja un gráfico de área sobre papel cyanotype, como un documento HTML completo.
+
+9
+00:00:53.150 --> 00:00:58.761
+Las filas también pueden venir de un campo. Agrega los elementos en una lista y dibuja un donut con ella.
+
+10
+00:00:59.770 --> 00:01:05.615
+Los errores se explican. Pide un campo que no existe, y el mensaje nombra el parámetro que hay que corregir.
+
+11
+00:01:06.310 --> 00:01:11.985
+Con On Error en continuar, ese mensaje se convierte en el error del elemento, y el flujo sigue.
+
+12
+00:01:12.980 --> 00:01:20.447
+Por último, una rama con webhook: las mismas filas, dibujadas como HTML interactivo y devueltas por Respond to Webhook.
+
+13
+00:01:21.450 --> 00:01:25.290
+Abre la URL. El gráfico sigue al puntero, y al teclado.
+
+14
+00:01:26.890 --> 00:01:34.911
+Silverpoint convierte las filas de cualquier flujo en un gráfico terminado. Sin servicios, sin credenciales, y los agentes pueden llamarlo como herramienta.
+
+15
+00:01:35.910 --> 00:01:39.750
+n8n-nodes-silverpoint. En npm y en GitHub.

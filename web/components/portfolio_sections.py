@@ -98,7 +98,10 @@ def _repo_card(repo: dict, lang: str) -> rx.Component:
 
 
 def _group(category: dict, lang: str) -> rx.Component:
-    repos = [repo for repo in REPOSITORIES if repo["category"] == category["id"]]
+    repos = sorted(
+        (repo for repo in REPOSITORIES if repo["category"] == category["id"]),
+        key=lambda repo: (-repo["commits_2026"], -repo["commits_total"]),
+    )
     return rx.el.div(
         rx.el.h3(
             _category_title(category, lang),

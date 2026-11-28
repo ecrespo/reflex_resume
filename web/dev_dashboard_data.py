@@ -3,10 +3,10 @@
 An EDA of the GitHub account `ecrespo` and the `prismal-ai` organisation, as of
 `DATA_AS_OF`. Every public repository was cloned with
 `git clone --bare --filter=blob:none` and its history read across every branch and
-tag: 4,558 unique commits authored by the account owner (fourteen e-mail
-identities since 2006, merge commits excluded), minus 909 automated publishing
-commits (Pelican builds, CNAME rewrites, "Update static build") — 3,649
-hand-written commits. Times are the author's local time as git recorded it.
+tag: 4,921 unique commits authored by the account owner (fourteen e-mail
+identities since 2006, merge commits excluded), minus 931 automated publishing
+commits (Pelican builds, CNAME rewrites, "Update static build") — 3,990
+hand-written commits in 162 repositories. Times are the author's local time as git recorded it.
 
 The figures are pre-aggregated into one *slice* per combination of period and
 engineering profile, so a filter change is a lookup, never a recomputation and
@@ -110,6 +110,7 @@ _ALIASES = {
     "ecrespo.github.io": "blog",
     "Reflex component suite": "Reflex",
     "Prismal ecosystem": "Prismal",
+    "Silverpoint ecosystem": "Silverpoint",
     "LangChain / LangGraph labs": "LangGraph",
 }
 
@@ -240,6 +241,7 @@ ES_TERMS = {
     # Projects
     "Reflex component suite": "Suite de componentes Reflex",
     "Prismal ecosystem": "Ecosistema Prismal",
+    "Silverpoint ecosystem": "Ecosistema silverpoint",
     "LangChain / LangGraph labs": "Laboratorios de LangChain / LangGraph",
     "LangChain / LangGraph": "LangChain / LangGraph",
 }
@@ -252,6 +254,7 @@ _ES_LABELS = {
     "Full-stack Engineer": "Fullstack",
     "Reflex component suite": "Reflex",
     "Prismal ecosystem": "Prismal",
+    "Silverpoint ecosystem": "Silverpoint",
 }
 
 _MONTH_ABBR = {
@@ -310,21 +313,22 @@ OPPORTUNITY_ES = {
         "artículos públicos."
     ),
     "Full-stack Engineer": (
-        "La cara pública (36 componentes de Reflex en PyPI), que vuelve a crecer con agentkit y "
-        "agentlens. El siguiente paso es la adopción: demos, documentación y estrellas para la "
-        "suite de componentes."
+        "La cara pública: 37 componentes de Reflex en PyPI y los 13 paquetes de npm de "
+        "silverpoint para React, Vue, Angular y sus hosts. El siguiente paso es la adopción: "
+        "demos, documentación y estrellas."
     ),
     "Backend Engineer": (
-        "Crece dentro de Prismal, agentkit y agentlens pero apenas se publica: lanzar "
-        "prismal-server y prismal-sdk como paquetes con documentación de su API."
+        "Crece dentro de Prismal, agentkit y agentlens; prismal-server y prismal-ai-sdk ya están "
+        "en PyPI. Lo siguiente: documentación de la API y un despliegue de referencia público."
     ),
     "DevOps / Platform": (
         "uv, Ruff, pytest y GitHub Actions ya vienen en cada repositorio nuevo. Vale la pena "
         "mostrarlo como disciplina de versiones y de cadena de suministro."
     ),
     "Data Engineer / Scientist": (
-        "Reactivado por la capa de datos de Prismal (Polars, DuckDB, SQLAlchemy). Un caso de "
-        "estudio público lo haría visible otra vez."
+        "Reactivado por la capa de datos de Prismal (Polars, DuckDB, SQLAlchemy) y por los hosts "
+        "de silverpoint para notebooks, Databricks, KNIME, Power BI y Tableau. Un caso de estudio "
+        "público lo haría visible otra vez."
     ),
     "Systems & Linux": (
         "Umbral (Go) y vigia-eew (alertas de escritorio multiplataforma) retomaron esta línea de "

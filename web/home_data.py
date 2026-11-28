@@ -8,6 +8,7 @@ clones of `ecrespo` and `prismal-ai`, hand-written commits only, as of
 """
 
 from .dev_dashboard_data import DATA_AS_OF
+from .packages_data import count
 
 GITHUB_URL = "https://github.com/ecrespo"
 
@@ -36,14 +37,17 @@ PROFILE_SUMMARY = [
     },
     {
         "en": (
-            "Today most of my work is agentic AI: a multi-agent framework on LangGraph, an "
-            "agentic terminal in Go, MCP servers, and Reflex components that bring React "
-            "libraries to Python."
+            "Today most of my work is agentic AI and data visualization: a multi-agent framework "
+            "on LangGraph, an agentic terminal in Go, MCP servers, silverpoint (a charting "
+            "library for React, Vue, Angular, Reflex and twelve hosts such as Power BI, Tableau "
+            "and Jupyter), and Reflex components that bring React libraries to Python."
         ),
         "es": (
-            "Hoy la mayor parte de mi trabajo es IA agéntica: un framework multiagente sobre "
-            "LangGraph, una terminal agéntica en Go, servidores MCP y componentes de Reflex que "
-            "llevan librerías de React a Python."
+            "Hoy la mayor parte de mi trabajo es IA agéntica y visualización de datos: un "
+            "framework multiagente sobre LangGraph, una terminal agéntica en Go, servidores MCP, "
+            "silverpoint (una librería de gráficos para React, Vue, Angular, Reflex y doce hosts "
+            "como Power BI, Tableau y Jupyter) y componentes de Reflex que llevan librerías de "
+            "React a Python."
         ),
     },
 ]
@@ -51,13 +55,14 @@ PROFILE_SUMMARY = [
 PROFILE_STATS = [
     {
         "label": {"en": "Years of commits", "es": "Años de commits"},
-        "value": {"en": "20.8", "es": "20,8"},
+        "value": {"en": "20.9", "es": "20,9"},
     },
     {
         "label": {"en": "Hand-written commits", "es": "Commits escritos a mano"},
-        "value": {"en": "3,649", "es": "3.649"},
+        "value": {"en": "3,990", "es": "3.990"},
     },
-    {"label": {"en": "Packages on PyPI", "es": "Paquetes en PyPI"}, "value": "40"},
+    {"label": {"en": "Packages on PyPI", "es": "Paquetes en PyPI"}, "value": str(count("pypi"))},
+    {"label": {"en": "Packages on npm", "es": "Paquetes en npm"}, "value": str(count("npm"))},
     {"label": {"en": "Certifications", "es": "Certificaciones"}, "value": "178"},
     {"label": {"en": "Notebooks", "es": "Notebooks"}, "value": "104"},
 ]
@@ -76,12 +81,12 @@ PROJECTS = [
         "tags": ["Go", "MCP", "Anthropic SDK", "OpenAI SDK", "SQLite"],
         "facts": [
             {
-                "en": "276 commits in 50 days (September–October 2026)",
-                "es": "276 commits en 50 días (septiembre–octubre de 2026)",
+                "en": "336 commits in 72 days (September–November 2026)",
+                "es": "336 commits en 72 días (septiembre–noviembre de 2026)",
             },
             {
-                "en": "140 merge commits: every change lands through a branch",
-                "es": "140 commits de merge: cada cambio entra por una rama",
+                "en": "171 merge commits: every change lands through a branch",
+                "es": "171 commits de merge: cada cambio entra por una rama",
             },
             {
                 "en": "Speaks MCP and both the Anthropic and OpenAI SDKs",
@@ -103,15 +108,18 @@ PROJECTS = [
                 "es": "Ocho repositorios: núcleo, servidor, SDK, TUI, webchat, dashboard, chatbot, notebooks",
             },
             {
-                "en": "544 commits since February 2026, 326 of them touching tests",
-                "es": "544 commits desde febrero de 2026, 326 de ellos con cambios en pruebas",
+                "en": "635 commits since February 2026, 393 of them touching tests",
+                "es": "635 commits desde febrero de 2026, 393 de ellos con cambios en pruebas",
             },
             {
-                "en": "23 tagged releases and 74 example notebooks",
-                "es": "23 versiones etiquetadas y 74 notebooks de ejemplo",
+                "en": "32 tagged releases, five packages on PyPI and 74 example notebooks",
+                "es": "32 versiones etiquetadas, cinco paquetes en PyPI y 74 notebooks de ejemplo",
             },
         ],
-        "links": [("GitHub", "https://github.com/prismal-ai")],
+        "links": [
+            ("GitHub", "https://github.com/prismal-ai"),
+            ("PyPI", "https://pypi.org/project/prismal-ai/"),
+        ],
     },
     {
         "name": "Vigia EEW",
@@ -126,10 +134,13 @@ PROJECTS = [
                 "es": "Avisos por WebSocket del EMSC con respaldo REST del USGS; alertas que no se pueden descartar",
             },
             {
-                "en": "117 commits, 13 tagged releases, 77 commits touching tests",
-                "es": "117 commits, 13 versiones etiquetadas, 77 commits con cambios en pruebas",
+                "en": "133 commits, 14 tagged releases, 91 commits touching tests",
+                "es": "133 commits, 14 versiones etiquetadas, 91 commits con cambios en pruebas",
             },
-            {"en": "Version 1.0.0 published on PyPI", "es": "Versión 1.0.0 publicada en PyPI"},
+            {
+                "en": "Version 1.1.0 on PyPI, with .deb, .rpm, AppImage, .dmg and .exe installers",
+                "es": "Versión 1.1.0 en PyPI, con instaladores .deb, .rpm, AppImage, .dmg y .exe",
+            },
         ],
         "links": [
             ("GitHub", f"{GITHUB_URL}/vigia-eew"),
@@ -139,27 +150,54 @@ PROJECTS = [
     {
         "name": "Silverpoint",
         "tagline": {
-            "en": "Charts for React and Angular drawn in the manner of a Renaissance silverpoint drawing.",
-            "es": "Gráficos para React y Angular trazados a la manera de un dibujo renacentista a punta de plata.",
+            "en": "Charts for React, Vue, Angular and Reflex drawn in the manner of a Renaissance silverpoint drawing, embeddable in twelve hosts.",
+            "es": "Gráficos para React, Vue, Angular y Reflex trazados a la manera de un dibujo renacentista a punta de plata, embebibles en doce hosts.",
         },
-        "tags": ["TypeScript", "React", "Angular", "D3", "MCP", "Reflex"],
+        "tags": ["TypeScript", "React", "Vue", "Angular", "Reflex", "MCP"],
         "facts": [
             {
-                "en": "242 commits in 50 days (September–November 2026)",
-                "es": "242 commits en 50 días (septiembre–noviembre de 2026)",
+                "en": "366 commits in 78 days across ten repositories (September–November 2026)",
+                "es": "366 commits en 78 días en diez repositorios (septiembre–noviembre de 2026)",
             },
             {
-                "en": "An MCP server documents every chart and component for AI assistants",
-                "es": "Un servidor MCP documenta cada gráfico y componente para asistentes de IA",
+                "en": "Ten npm packages under @silverpoint, version 0.11.2, with an MCP server for AI assistants",
+                "es": "Diez paquetes de npm bajo @silverpoint, versión 0.11.2, con un servidor MCP para asistentes de IA",
             },
             {
-                "en": "reflex-silverpoint-react on PyPI: the Reflex wrapper this site is built with",
-                "es": "reflex-silverpoint-react en PyPI: el wrapper de Reflex con el que está hecho este sitio",
+                "en": "Hosts: Python, Jupyter, Databricks, Flask, Django, KNIME, n8n, Superset, Plone, Power BI and Tableau",
+                "es": "Hosts: Python, Jupyter, Databricks, Flask, Django, KNIME, n8n, Superset, Plone, Power BI y Tableau",
             },
         ],
         "links": [
             ({"en": "Site", "es": "Sitio"}, "https://silverpointweb.vercel.app/"),
             ("GitHub", "https://github.com/ecrespo/silverpoint"),
+            ("npm", "https://www.npmjs.com/org/silverpoint"),
+        ],
+    },
+    {
+        "name": "Reflex agent stack",
+        "tagline": {
+            "en": "AI agents in pure Python with Reflex: the UI, the MCP host and the observability.",
+            "es": "Agentes de IA en Python puro con Reflex: la interfaz, el host MCP y la observabilidad.",
+        },
+        "tags": ["Python", "Reflex", "AG-UI", "MCP", "LangGraph", "OpenTelemetry"],
+        "facts": [
+            {
+                "en": "reflex-agentkit: an AG-UI client with streaming chat, tool-call cards and human-in-the-loop approval",
+                "es": "reflex-agentkit: un cliente AG-UI con chat en streaming, tarjetas de herramientas y aprobación humana",
+            },
+            {
+                "en": "reflex-mcphost: an open MCP host; reflex-agentlens: self-hosted tracing for agents",
+                "es": "reflex-mcphost: un host MCP abierto; reflex-agentlens: trazas autoalojadas para agentes",
+            },
+            {
+                "en": "409 commits (October–November 2026), 249 of them touching tests",
+                "es": "409 commits (octubre–noviembre de 2026), 249 de ellos con cambios en pruebas",
+            },
+        ],
+        "links": [
+            ("GitHub", f"{GITHUB_URL}/reflex-agentkit"),
+            ("PyPI", "https://pypi.org/project/reflex-agentkit/"),
         ],
     },
     {
@@ -207,17 +245,31 @@ PROJECTS = [
     },
 ]
 
+# Shown in order of impact on Dev Dashboard Stats.
+_ORDER = [
+    "Prismal AI",
+    "Silverpoint",
+    "Umbral",
+    "Reflex agent stack",
+    "Vigia EEW",
+    "LangChain",
+    "LangGraph",
+]
+PROJECTS.sort(key=lambda project: _ORDER.index(project["name"]))
+
 # --------------------------------------------------------------------------- #
 # Activity of the main projects — sparkline_rows: [{"name", "readout", "points"}]
-# Hand-written commits per month, January 2024 to October 2026.
+# Hand-written commits per month, January 2024 to November 2026.
 # --------------------------------------------------------------------------- #
 
 _MONTHLY = {
-    "Umbral": [0] * 32 + [99, 177],
-    "Prismal AI": [0] * 25 + [92, 119, 52, 59, 102, 44, 0, 0, 76],
-    "Vigia EEW": [0] * 29 + [7, 40, 0, 64, 6],
-    "LangChain": [0, 0, 8] + [0] * 15 + [1] + [0] * 7 + [6, 2] + [0] * 6,
-    "LangGraph": [0] * 24 + [9, 2, 0, 2, 7, 0, 0, 0, 0, 0],
+    "Prismal AI": [0] * 25 + [92, 119, 52, 59, 102, 44, 0, 0, 85, 82],
+    "Silverpoint": [0] * 32 + [134, 115, 117],
+    "Umbral": [0] * 32 + [99, 177, 60],
+    "Reflex agent stack": [0] * 33 + [298, 111],
+    "Vigia EEW": [0] * 29 + [7, 40, 0, 64, 6, 16],
+    "LangChain": [0, 0, 8] + [0] * 15 + [1] + [0] * 7 + [6, 2] + [0] * 7,
+    "LangGraph": [0] * 24 + [9, 2, 0, 2, 7, 0, 0, 0, 0, 0, 0],
 }
 
 PROJECT_ACTIVITY = [
@@ -225,7 +277,7 @@ PROJECT_ACTIVITY = [
     for name, points in _MONTHLY.items()
 ]
 
-ACTIVITY_SPAN = {"en": "January 2024 – October 2026", "es": "enero de 2024 – octubre de 2026"}
+ACTIVITY_SPAN = {"en": "January 2024 – November 2026", "es": "enero de 2024 – noviembre de 2026"}
 
 __all__ = [
     "ACTIVITY_SPAN",

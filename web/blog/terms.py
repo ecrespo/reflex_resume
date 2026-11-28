@@ -56,6 +56,7 @@ TAGS_EN = {
     "Aplicaciones": "Applications",
     "Aplicación": "Application",
     "asincrono": "asynchronous",
+    "automatización": "automation",
     "Camara": "Camera",
     "Cambio Climático": "Climate change",
     "Ciencia de datos": "Data science",

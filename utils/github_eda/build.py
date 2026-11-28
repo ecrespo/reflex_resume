@@ -622,12 +622,18 @@ REFLEX_PRODUCTS = {"reflex-agentkit", "reflex-agentlens", "reflex-mcphost"}
 # LLM learning labs: LangChain / LangGraph tutorials, RAG and agent experiments.
 LAB_NAME = re.compile(r"(lang(chain|graph)|llm_tutorials|agents_ai|rag-with|demo_mcp_agent)", re.I)
 
+# silverpoint: the library, its site and its host integrations (Python, KNIME, n8n, Superset,
+# Plone, Power BI, Tableau). reflex-silverpoint-react is a component wrapper: the Reflex suite.
+SILVERPOINT = re.compile(r"^(silverpoint([-_].+)?|.+-silverpoint|collective\.silverpoint)$", re.I)
+
 
 def project_of(repo: Repo) -> str:
     if repo.owner == "prismal-ai":
         return "Prismal ecosystem"
     if repo.name in REFLEX_PRODUCTS:
         return repo.name
+    if SILVERPOINT.match(repo.name) and not repo.name.startswith("reflex-"):
+        return "Silverpoint ecosystem"
     if repo.name.startswith("reflex-") or (
         repo.pypi and (repo.package or "").startswith("reflex-")
     ):
@@ -873,20 +879,21 @@ OPPORTUNITY: dict[str, str] = {
         "reflex-agentlens, and turn the LangChain/LangGraph labs into public write-ups."
     ),
     "Full-stack Engineer": (
-        "The public face (36 Reflex components on PyPI), now growing again with agentkit and "
-        "agentlens. Next step is adoption: demos, docs and stars on the component suite."
+        "The public face: 37 Reflex components on PyPI and silverpoint's 13 npm packages for "
+        "React, Vue, Angular and its hosts. Next step is adoption: demos, docs and stars."
     ),
     "Backend Engineer": (
-        "Growing inside Prismal, agentkit and agentlens but barely published: ship "
-        "prismal-server and prismal-sdk as packages with API docs."
+        "Growing inside Prismal, agentkit and agentlens; prismal-server and prismal-ai-sdk are "
+        "now on PyPI. Next: API docs and a public reference deployment."
     ),
     "DevOps / Platform": (
         "uv, Ruff, pytest and GitHub Actions now ship with every new repository. Worth showing "
         "as release and supply-chain discipline."
     ),
     "Data Engineer / Scientist": (
-        "Revived by Prismal's data layer (Polars, DuckDB, SQLAlchemy). A public case study would "
-        "make it visible again."
+        "Revived by Prismal's data layer (Polars, DuckDB, SQLAlchemy) and silverpoint's hosts "
+        "for notebooks, Databricks, KNIME, Power BI and Tableau. A public case study would make "
+        "it visible again."
     ),
     "Systems & Linux": (
         "Umbral (Go) and vigia-eew (cross-platform desktop alerts) restarted this line of work. "

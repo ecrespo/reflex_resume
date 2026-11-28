@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | `IMPLEMENTED 2026-10-25` · data refreshed and FDE profile added 2026-11-01 |
+| **Status** | `IMPLEMENTED 2026-10-25` · data refreshed and FDE profile added 2026-11-01 · data refreshed and the silverpoint ecosystem grouped 2026-11-28 |
 | **Author** | Ernesto Crespo |
 | **Date** | 2026-10-25 |
 | **Route** | `/dev-dashboard-stats` — "Dev Dashboard Stats \| Seraph" |
@@ -47,12 +47,12 @@ cloned with `git clone --bare --filter=blob:none` — the commit graph and the d
 file contents (manifests are fetched one blob at a time) — and their history read across every
 branch and tag:
 
-- 4,558 unique commits authored by the account owner, matched on the fourteen e-mail identities
+- 4,921 unique commits authored by the account owner, matched on the fourteen e-mail identities
   used since 2006 (`OWNER_EMAILS`), merge commits excluded; a commit present in several mirrors
   (forks) is counted once, in the original;
-- 909 of those are automated publishing (Pelican's "Generate Pelican site", CNAME rewrites,
+- 931 of those are automated publishing (Pelican's "Generate Pelican site", CNAME rewrites,
   "Update static build") and are left out;
-- **3,649 hand-written commits** in 153 repositories behind every chart. Times are the author's local time as git
+- **3,990 hand-written commits** in 162 repositories behind every chart. Times are the author's local time as git
   recorded it (Caracas, UTC−4 / UTC−4:30).
 
 ### Definitions
@@ -94,7 +94,8 @@ branch and tag:
 - **Impact** (0–100) = 30 % commit volume + 20 % active days + 20 % delivery (PyPI, tags, merge
   flow, tests) + 10 % stars and forks + 20 % commits in the last 90 days, each log-scaled to the
   leader; delivery = 5 × PyPI packages + tags + merges + commits touching tests. Prismal's eight
-  repositories, the Reflex component wrappers and the LLM labs (LangChain / LangGraph tutorials,
+  repositories, the silverpoint ecosystem (the library, its site and its host integrations; not
+  reflex-silverpoint-react, which is a component wrapper), the Reflex component wrappers and the LLM labs (LangChain / LangGraph tutorials,
   RAG and agent experiments) count as one project each; reflex-agentkit, reflex-agentlens and
   reflex-mcphost are products and count on their own. A project lists the profiles holding at
   least 30 % of its commits (a repository's detail, 50 %). *Trajectory* compares the last 90 days with the 90 before:
