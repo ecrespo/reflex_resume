@@ -10,6 +10,7 @@ from web.blog.tags import tags_page
 from web.components.dev_dashboard import dev_dashboard
 from web.components.home_sections import profile_section, projects_section
 from web.components.layout import page_shell
+from web.components.packages_sections import packages_section
 from web.components.portfolio_sections import repositories_section
 from web.components.resume_sections import (
     certifications_section,
@@ -140,9 +141,13 @@ def not_found_page() -> rx.Component:
 
 
 def portfolio_page(lang: str = "en") -> rx.Component:
-    """`/portfolio` — notebooks, then the repositories."""
+    """`/portfolio` — notebooks, the published packages, then the repositories."""
     return page_shell(
-        portfolio_section(lang), repositories_section(lang), active="/portfolio", lang=lang
+        portfolio_section(lang),
+        packages_section(lang),
+        repositories_section(lang),
+        active="/portfolio",
+        lang=lang,
     )
 
 

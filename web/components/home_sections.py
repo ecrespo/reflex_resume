@@ -36,7 +36,7 @@ def profile_section(lang: str = "en") -> rx.Component:
                 )
                 for stat in PROFILE_STATS
             ],
-            class_name="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mt-6",
+            class_name="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 mt-6",
         ),
         rx.el.div(
             sp_button(
