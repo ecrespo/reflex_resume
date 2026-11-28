@@ -7,7 +7,9 @@ icon font and no network request; the blog and e-mail icons are Lucide icons,
 which Reflex ships (`rx.icon`).
 """
 
+import tomllib
 from datetime import date
+from pathlib import Path
 
 import reflex as rx
 
@@ -18,6 +20,12 @@ OWNER = "Ernesto Crespo"
 EMAIL = "ecrespo@gmail.com"
 SOURCE_URL = "https://github.com/ecrespo/reflex_resume"
 LICENSE_URL = f"{SOURCE_URL}/blob/main/LICENSE"
+
+# The site's version: `pyproject.toml` is the single source, read at compile time. Every release is
+# tagged `v<version>` in git (see CHANGELOG.md), so the footer links to that tag.
+_PYPROJECT = Path(__file__).resolve().parents[2] / "pyproject.toml"
+VERSION: str = tomllib.loads(_PYPROJECT.read_text())["project"]["version"]
+VERSION_URL = f"{SOURCE_URL}/releases/tag/v{VERSION}"
 
 # Simple Icons path data, 24 x 24 viewBox.
 _BRAND_PATHS = {
@@ -156,6 +164,15 @@ def site_footer(lang: str = "en") -> rx.Component:
                     href=SOURCE_URL,
                     target="_blank",
                     rel="noopener noreferrer",
+                    class_name=_LINK,
+                ),
+                " · ",
+                rx.el.a(
+                    t(lang, f"Version {VERSION}", f"Versión {VERSION}"),
+                    href=VERSION_URL,
+                    target="_blank",
+                    rel="noopener noreferrer",
+                    title=t(lang, "Release notes on GitHub", "Notas de la versión en GitHub"),
                     class_name=_LINK,
                 ),
             ),
