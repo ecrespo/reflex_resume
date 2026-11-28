@@ -6,7 +6,7 @@ lang: en
 translation: true
 Slug: silverpoint_serie_0
 Authors: Ernesto Crespo
-Summary: The starting point of the silverpoint tutorial series: what it is, what each of the 29 articles covers, and which path to follow if you use React, Vue, Angular or Reflex.
+Summary: The starting point of the silverpoint tutorial series: what it is, what each of the 38 articles covers, and which path to follow if you use React, Vue, Angular, Reflex or a tool such as Power BI, Tableau, KNIME, n8n, Jupyter or Plone.
 
 This article opens a series of tutorials on [silverpoint](https://github.com/ecrespo/silverpoint), a library of charts and UI components I have been building for React, Vue, Angular and, from Python, for Reflex.
 
@@ -20,13 +20,14 @@ Silverpoint draws charts in the visual language of a historical drawing techniqu
 
 What sets it apart from other libraries with a hand-drawn look is where the irregularity lives: only in the ornament. The geometry that encodes the data is exact, and every chart has a `precision` mode that turns the inking off entirely.
 
-In version 0.10.1, the library ships:
+In version 0.11.2, the library ships:
 
 * 60 charts, each importable on its own.
 * 38 UI components (forms, tables, navigation, modals) drawn in the same style.
 * A `Dashboard` component for composing responsive dashboards.
 * Two base styles, `silverpoint` and `cyanotype`, and six colour palettes with verified contrast.
 * A timeline, slide decks written in Markdown, and an MCP server for working with AI assistants.
+* `@silverpoint/embed`, which draws any chart from a JSON spec outside React, Vue, Angular and Reflex, and twelve integrations with other tools: Python, Jupyter, Databricks, Flask, Django, KNIME, n8n, Apache Superset, Plone (Volto and Classic UI), Power BI and Tableau.
 
 ## One package per framework
 
@@ -53,7 +54,7 @@ The four adapters draw exactly the same thing from the same props. That is why m
 
 ## How the series is organised
 
-There are 29 articles in five levels. Each level ends with something you can already use. Every article is published on this blog, in Spanish and in English, and comes with a video that follows the same steps.
+There are 38 articles in six levels. Each level ends with something you can already use. Every article is published on this blog, in Spanish and in English. Articles 01 to 29 come with a video that follows the same steps.
 
 | Level | Articles | When you finish, you can |
 |---|---|---|
@@ -62,8 +63,9 @@ There are 29 articles in five levels. Each level ends with something you can alr
 | 2. Intermediate | 08 to 15 | Build a dashboard with its own style and interaction |
 | 3. Advanced | 16 to 22 | Take the dashboard into an application with forms, tables and server rendering |
 | 4. Projects and ecosystem | 23 to 29 | Ship a complete application and work with AI assistants |
+| 5. Embed and hosts | 30 to 38 | Draw the charts outside the frameworks: in an HTML page, in Python, in workflows, in BI tools and in a CMS |
 
-The whole series builds a single project: an operations dashboard for a web service, with traffic per hour, errors and sales by channel. It starts as one chart and ends as a complete application.
+Levels 1 to 4 build a single project: an operations dashboard for a web service, with traffic per hour, errors and sales by channel. It starts as one chart and ends as a complete application. Level 5 changes the setting: it takes the same charts to the tools where your data already lives, one per article.
 
 ## The full list
 
@@ -111,9 +113,21 @@ The whole series builds a single project: an operations dashboard for a web serv
 * **28.** Silverpoint with AI: the MCP server and the skills for assistants.
 * **29.** How silverpoint was built.
 
+### Level 5. Embed and hosts
+
+* **30.** silverpoint embed: a chart in any page from a JSON spec.
+* **31.** silverpoint in Python, Jupyter and Databricks.
+* **32.** silverpoint in Flask and Django.
+* **33.** silverpoint in KNIME.
+* **34.** silverpoint in n8n, with a video of the workflow built from scratch.
+* **35.** silverpoint in Apache Superset.
+* **36.** silverpoint in Plone, with Volto and with Classic UI.
+* **37.** silverpoint in Power BI.
+* **38.** silverpoint in Tableau.
+
 ## Reading paths
 
-You do not need to read all 29. Pick the path that fits your case; every path starts at article 01.
+You do not need to read all 38. Pick the path that fits your case; every path starts at article 01.
 
 | Your case | Short path | To go further |
 |---|---|---|
@@ -123,6 +137,9 @@ You do not need to read all 29. Pick the path that fits your case; every path st
 | You work in Python with Reflex | 01, 06, 07, 09, 11, 13 | 15, 18, 26 |
 | You are evaluating the library | 01, 02, 08, 10 | 27 |
 | You care about using it with AI | 01, 28 | 08 |
+| You want a chart in a plain HTML page | 01, 07, 30 | 18, 19 |
+| You use Python outside Reflex (notebooks, Flask, Django) | 01, 30, 31 | 32 |
+| You use a BI tool, a workflow tool or a CMS | 01, 08, 30 | Your tool's article, from 33 to 38 |
 
 Each framework's short path is six articles: at the end of it you have a dashboard with several charts, a shared style and interaction. The "To go further" column takes it to a complete application: each framework has its own final project.
 
@@ -136,6 +153,7 @@ The documentation is already online and has a guide per framework:
 * [Vue](https://silverpointweb.vercel.app/docs/vue)
 * [Angular](https://silverpointweb.vercel.app/docs/angular)
 * [Reflex](https://silverpointweb.vercel.app/docs/reflex)
+* [Embed in any page](https://silverpointweb.vercel.app/docs/embed), with the table of integrations
 
 You can also see all 60 charts live in the [gallery](https://silverpointweb.vercel.app/gallery).
 

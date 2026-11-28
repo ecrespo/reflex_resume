@@ -6,7 +6,7 @@ lang: es
 translation: true
 Slug: silverpoint_serie_0
 Authors: Ernesto Crespo
-Summary: Punto de partida de la serie de tutoriales sobre silverpoint: qué es, qué cubre cada uno de los 29 artículos y qué ruta seguir si usas React, Vue, Angular o Reflex.
+Summary: Punto de partida de la serie de tutoriales sobre silverpoint: qué es, qué cubre cada uno de los 38 artículos y qué ruta seguir si usas React, Vue, Angular, Reflex o una herramienta como Power BI, Tableau, KNIME, n8n, Jupyter o Plone.
 
 Con este artículo empieza una serie de tutoriales sobre [silverpoint](https://github.com/ecrespo/silverpoint), una librería de gráficos y componentes de interfaz que vengo desarrollando para React, Vue, Angular y, desde Python, para Reflex.
 
@@ -20,13 +20,14 @@ Silverpoint dibuja gráficos con el lenguaje visual de una técnica de dibujo hi
 
 Lo que la distingue de otras librerías de aspecto «dibujado a mano» es dónde vive la irregularidad: solo en el ornamento. La geometría que representa el dato es exacta, y cada gráfico tiene un modo `precision` que apaga el entintado por completo.
 
-En su versión 0.10.1, la librería trae:
+En su versión 0.11.2, la librería trae:
 
 * 60 gráficos, cada uno importable por separado.
 * 38 componentes de interfaz (formularios, tablas, navegación, modales) dibujados en el mismo estilo.
 * Un componente `Dashboard` para componer paneles responsivos.
 * Dos estilos base, `silverpoint` y `cyanotype`, y seis paletas de color con contraste verificado.
 * Una línea de tiempo, presentaciones en Markdown y un servidor MCP para trabajar con asistentes de IA.
+* `@silverpoint/embed`, que dibuja cualquier gráfico a partir de una especificación JSON fuera de React, Vue, Angular y Reflex, y doce integraciones con otras herramientas: Python, Jupyter, Databricks, Flask, Django, KNIME, n8n, Apache Superset, Plone (Volto y Classic UI), Power BI y Tableau.
 
 ## Un paquete por framework
 
@@ -53,7 +54,7 @@ Los cuatro adaptadores dibujan exactamente lo mismo con las mismas propiedades. 
 
 ## Cómo está organizada la serie
 
-Son 29 artículos en cinco niveles. Cada nivel termina con algo que ya puedes usar. Cada artículo se publica en este blog, en español y en inglés, y va acompañado de un vídeo con el mismo recorrido.
+Son 38 artículos en seis niveles. Cada nivel termina con algo que ya puedes usar. Cada artículo se publica en este blog, en español y en inglés. Los artículos 01 a 29 van acompañados de un vídeo con el mismo recorrido.
 
 | Nivel | Artículos | Al terminar puedes |
 |---|---|---|
@@ -62,8 +63,9 @@ Son 29 artículos en cinco niveles. Cada nivel termina con algo que ya puedes us
 | 2. Intermedio | 08 a 15 | Construir un panel con estilo propio e interacción |
 | 3. Avanzado | 16 a 22 | Llevar el panel a una aplicación con formularios, tablas y render en servidor |
 | 4. Proyectos y ecosistema | 23 a 29 | Publicar una aplicación completa y trabajar con asistentes de IA |
+| 5. Embed y hosts | 30 a 38 | Dibujar los gráficos fuera de los frameworks: en una página HTML, en Python, en flujos de trabajo, en herramientas de BI y en un CMS |
 
-Toda la serie construye un mismo proyecto: un panel de operaciones de un servicio web, con tráfico por hora, errores y ventas por canal. Empieza como un solo gráfico y termina como una aplicación completa.
+Los niveles 1 a 4 construyen un mismo proyecto: un panel de operaciones de un servicio web, con tráfico por hora, errores y ventas por canal. Empieza como un solo gráfico y termina como una aplicación completa. El nivel 5 cambia de escenario: lleva los mismos gráficos a las herramientas donde ya están tus datos, una por artículo.
 
 ## La lista completa
 
@@ -111,9 +113,21 @@ Toda la serie construye un mismo proyecto: un panel de operaciones de un servici
 * **28.** Silverpoint con IA: el servidor MCP y las habilidades para asistentes.
 * **29.** Cómo se construyó silverpoint.
 
+### Nivel 5. Embed y hosts
+
+* **30.** silverpoint embed: un gráfico en cualquier página a partir de una especificación JSON.
+* **31.** silverpoint en Python, Jupyter y Databricks.
+* **32.** silverpoint en Flask y Django.
+* **33.** silverpoint en KNIME.
+* **34.** silverpoint en n8n, con un vídeo del flujo construido desde cero.
+* **35.** silverpoint en Apache Superset.
+* **36.** silverpoint en Plone, con Volto y con Classic UI.
+* **37.** silverpoint en Power BI.
+* **38.** silverpoint en Tableau.
+
 ## Rutas de lectura
 
-No hace falta leer los 29. Elige la ruta que corresponde a tu caso; todas empiezan en el artículo 01.
+No hace falta leer los 38. Elige la ruta que corresponde a tu caso; todas empiezan en el artículo 01.
 
 | Tu caso | Ruta corta | Para seguir |
 |---|---|---|
@@ -123,6 +137,9 @@ No hace falta leer los 29. Elige la ruta que corresponde a tu caso; todas empiez
 | Desarrollas en Python con Reflex | 01, 06, 07, 09, 11, 13 | 15, 18, 26 |
 | Estás evaluando la librería | 01, 02, 08, 10 | 27 |
 | Te interesa el uso con IA | 01, 28 | 08 |
+| Quieres un gráfico en una página HTML sin framework | 01, 07, 30 | 18, 19 |
+| Usas Python fuera de Reflex (cuadernos, Flask, Django) | 01, 30, 31 | 32 |
+| Usas una herramienta de BI, de flujos o un CMS | 01, 08, 30 | El artículo de tu herramienta, del 33 al 38 |
 
 La ruta corta de cada framework son seis artículos: al terminarla tienes un panel con varios gráficos, un estilo común e interacción. La columna «Para seguir» lo lleva a una aplicación completa: cada framework tiene su propio proyecto final.
 
@@ -136,6 +153,7 @@ La documentación ya está publicada y tiene una guía por framework:
 * [Vue](https://silverpointweb.vercel.app/docs/vue)
 * [Angular](https://silverpointweb.vercel.app/docs/angular)
 * [Reflex](https://silverpointweb.vercel.app/docs/reflex)
+* [Embed en cualquier página](https://silverpointweb.vercel.app/docs/embed), con la tabla de integraciones
 
 También puedes ver los 60 gráficos en vivo en la [galería](https://silverpointweb.vercel.app/gallery).
 
