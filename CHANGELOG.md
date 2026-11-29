@@ -6,6 +6,12 @@ Versioning](https://semver.org): **major** for a redesign or a change in the sit
 **minor** for a new page, section or feature, **patch** for fixes, data refreshes and new blog
 posts.
 
+## 1.0.1 — 2026-11-29
+
+- Blog: new post "framedown 0.1.0" (Spanish and English), announcing the Markdown-to-video
+  package, with the two-minute tour in both languages, its captions and posters.
+- Atom feeds regenerated.
+
 ## 1.0.0 — 2026-11-28
 
 First versioned release. Everything before it is in the git history.
