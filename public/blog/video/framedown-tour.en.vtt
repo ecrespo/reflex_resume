@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.575 --> 00:00:04.638
+This video was written in Markdown and
+rendered by framedown.
+
+2
+00:00:04.638 --> 00:00:08.875
+In the next few minutes you will see how
+to make one yourself, and how an AI agent
+
+3
+00:00:08.875 --> 00:00:10.250
+can make one for you.
+
+4
+00:00:11.467 --> 00:00:13.629
+First, install the package.
+
+5
+00:00:13.629 --> 00:00:17.854
+Then download the headless browser it
+renders with, and run doctor to check that
+
+6
+00:00:17.854 --> 00:00:21.267
+the browser, ffmpeg and the fonts are
+ready.
+
+7
+00:00:23.125 --> 00:00:25.100
+Next, write a Markdown file.
+
+8
+00:00:25.100 --> 00:00:27.913
+The front matter sets the size and the
+theme.
+
+9
+00:00:27.913 --> 00:00:32.175
+Every scene starts with three dashes, and
+a comment chooses its layout.
+
+10
+00:00:33.350 --> 00:00:35.550
+Before rendering, check your work.
+
+11
+00:00:35.550 --> 00:00:38.562
+Validate points at every error with its
+line number.
+
+12
+00:00:38.562 --> 00:00:40.525
+Plan prints the timeline.
+
+13
+00:00:40.525 --> 00:00:45.025
+Snapshot saves single frames, so you can
+look at any moment without rendering the
+
+14
+00:00:45.025 --> 00:00:46.125
+whole video.
+
+15
+00:00:47.375 --> 00:00:48.500
+Then render.
+
+16
+00:00:48.500 --> 00:00:52.825
+framedown captures every frame of your
+scenes in a headless browser, and encodes
+
+17
+00:00:52.825 --> 00:00:55.037
+the result with ffmpeg.
+
+18
+00:00:55.037 --> 00:00:57.875
+The same file always gives the same video.
+
+19
+00:00:59.233 --> 00:01:02.958
+Narration comes from say blocks, like the
+one you are hearing now.
+
+20
+00:01:02.958 --> 00:01:08.008
+Use the tone engine for quick drafts, or
+install Kokoro for real voices.
+
+21
+00:01:08.008 --> 00:01:10.783
+Subtitle files are written next to the
+video.
+
+22
+00:01:11.975 --> 00:01:13.737
+Then add more languages.
+
+23
+00:01:13.737 --> 00:01:17.125
+Translate fills a catalog that you can
+edit by hand.
+
+24
+00:01:17.125 --> 00:01:21.438
+Render then writes one video and one set
+of subtitles per language.
+
+25
+00:01:21.438 --> 00:01:24.325
+This tour exists in English and Spanish.
+
+26
+00:01:25.508 --> 00:01:28.521
+You can also let an AI agent do all of
+this.
+
+27
+00:01:28.521 --> 00:01:32.408
+Install the framedown skill, and Claude
+Code learns the format and the review
+
+28
+00:01:32.408 --> 00:01:33.221
+loop.
+
+29
+00:01:33.221 --> 00:01:35.296
+Then just ask for a video.
+
+30
+00:01:35.296 --> 00:01:40.146
+The agent writes the Markdown, validates
+it, looks at the snapshots and renders,
+
+31
+00:01:40.146 --> 00:01:42.383
+following the same steps you just saw.
+
+32
+00:01:43.600 --> 00:01:48.200
+In Claude Desktop, upload the skill as a
+zip file from the skills folder, and
+
+33
+00:01:48.200 --> 00:01:50.200
+connect the framedown server.
+
+34
+00:01:50.200 --> 00:01:53.000
+Then ask for the video in plain words.
+
+35
+00:01:53.000 --> 00:01:57.425
+Claude shows you the frames it checked,
+and tells you where the finished video is.
+
+36
+00:01:58.658 --> 00:02:01.671
+Now it is your turn, by hand or with an
+agent.
+
+37
+00:02:01.671 --> 00:02:05.971
+The user guide, the examples and the
+skills folder have everything you need.
+
+38
+00:02:05.971 --> 00:02:07.208
+Happy rendering!

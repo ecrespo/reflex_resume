@@ -49,6 +49,12 @@
     <loc>http://localhost:3000/es/blog/tags</loc>
   </url>
   <url>
+    <loc>http://localhost:3000/blog/framedown-0-1-0</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/es/blog/framedown-0-1-0</loc>
+  </url>
+  <url>
     <loc>http://localhost:3000/blog/silverpoint_serie_38</loc>
   </url>
   <url>
