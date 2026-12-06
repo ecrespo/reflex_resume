@@ -973,6 +973,18 @@ wheels = [
 ]
 
 [[package]]
+name = "reflex-pdfslick"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "reflex" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/35/04/132b16a7e88674f90c0d866b70607e8250293216cb852eeb4a48f33e1167/reflex_pdfslick-0.1.0.tar.gz", hash = "sha256:87c2d9d625e80955d66845f8aba355e80fd9408df9a3137bf0336b119e53d1cd", size = 22643, upload-time = "2026-10-25T01:50:38.669Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/ab/02b06d9fe44b6a064c660ce27e82ee3b6a86d4340fde7cabba97057573fd/reflex_pdfslick-0.1.0-py3-none-any.whl", hash = "sha256:da5d35ad4b467ef60a4edaa0dda87eef5b7cb2e4f3fb70ccb1334df06f5e1e3c", size = 17490, upload-time = "2026-10-25T01:50:37.318Z" },
+]
+
+[[package]]
 name = "reflex-resume"
 version = "1.0.2"
 source = { virtual = "." }
@@ -981,6 +993,7 @@ dependencies = [
     { name = "httpx" },
     { name = "reflex" },
     { name = "reflex-google-analytics-reactjs" },
+    { name = "reflex-pdfslick" },
     { name = "reflex-silverpoint-react" },
     { name = "reflex-vercel-analytics" },
     { name = "typst" },
@@ -1000,6 +1013,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "reflex", specifier = ">=0.10.0" },
     { name = "reflex-google-analytics-reactjs", specifier = ">=0.1.0" },
+    { name = "reflex-pdfslick", specifier = ">=0.1.0" },
     { name = "reflex-silverpoint-react", specifier = ">=0.10.0" },
     { name = "reflex-vercel-analytics", specifier = ">=0.1.0" },
     { name = "typst", specifier = ">=0.15.2" },

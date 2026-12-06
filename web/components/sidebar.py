@@ -2,6 +2,7 @@ import reflex as rx
 import reflex_google_analytics_reactjs as rga
 from reflex_silverpoint_react import sp_avatar, sp_button, sp_card, sp_drawer
 
+from ..cv_builder import cv_filename, cv_static_url
 from ..i18n import LANG_NAMES, LANGS, localize, t
 from ..states.resume_state import ResumeState
 
@@ -158,11 +159,27 @@ def sidebar_content(lang: str = "en", route: str = "/") -> rx.Component:
                 t(lang, "Download Resume", "Descargar currículum"),
                 block=True,
                 on_click=[
-                    rga.event("resume_download", {"file_name": "ErnestoCrespo.pdf"}),
+                    rga.event(
+                        "resume_download",
+                        {
+                            "role": "general",
+                            "lang": lang,
+                            "file_name": cv_filename("general", lang),
+                        },
+                    ),
                     rx.download(
-                        url="/Resume_Ernesto_Crespo_software.pdf", filename="ErnestoCrespo.pdf"
+                        url=cv_static_url("general", lang),
+                        filename=cv_filename("general", lang),
                     ),
                 ],
+            ),
+            rx.el.a(
+                t(lang, "View CV by role →", "Ver CV por rol →"),
+                href=localize("/cv", lang),
+                class_name=(
+                    "block text-center text-xs font-medium text-[#2F6F86] "
+                    "hover:text-[#1F3D36] hover:underline mt-2"
+                ),
             ),
             class_name="w-full px-4",
         ),

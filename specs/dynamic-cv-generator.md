@@ -215,11 +215,11 @@ Automated inspection of `https://www.linkedin.com/in/ernestocrespo/` confirmed t
 - [x] `1.5` Create `utils/build_cvs.py` and generate all 12 static PDFs (`assets/cv/*.pdf`) + refreshed `assets/Resume_Ernesto_Crespo_software.pdf`. _Requirements: R2.1, R2.2_
 - [x] `1.6` Create `tests/test_cv_builder.py`, inspect rendered PDFs visually, verify `pytest`/`ruff`/`bandit`, and commit Phase 1. _Requirements: R1.1–R2.3, R5.1_
 
-### Phase 2 — Bilingual Web UI (`/cv`, `/resume`, `sidebar.py`) & Build Integration
-- [ ] `2.1` Create `web/states/cv_state.py` with role selection, section toggles, and static defaults. _Requirements: R3.1, R3.3_
-- [ ] `2.2` Create `web/components/cv_preview.py` (role selector, live bilingual preview, print button + `@media print` CSS, static PDF download + GA4 tracking). _Requirements: R3.1, R3.2, R3.3_
-- [ ] `2.3` Register `/cv` & `/es/cv` in `web/web.py`, add the role download strip to `/resume`, and update `web/components/sidebar.py` (language-aware General PDF + `/cv` link). _Requirements: R3.1, R3.2_
-- [ ] `2.4` Update `CLAUDE.md` / `AGENTS.md`, run `reflex compile` + full test/lint/security suite, and commit Phase 2. _Requirements: R3.1–R3.3, R5.1_
+### Phase 2 — Bilingual Web UI (`/cv`, `/resume`, `sidebar.py`) & `reflex-pdfslick` Viewer
+- [x] `2.1` Create `web/states/cv_state.py` with role selection, PDFSlick toolbar commands, view mode toggle, and static defaults. _Requirements: R3.1, R3.3_
+- [x] `2.2` Create `web/components/cv_preview.py` (role selector, interactive `reflex-pdfslick` PDF.js viewer with toolbar, live bilingual HTML preview, print button + `@media print` CSS, static PDF download + GA4 tracking). _Requirements: R3.1, R3.2, R3.3_
+- [x] `2.3` Register `/cv` & `/es/cv` in `web/web.py`, add the role download strip to `/resume`, and update `web/components/sidebar.py` (language-aware General PDF + `/cv` link). _Requirements: R3.1, R3.2_
+- [x] `2.4` Validate live with Playwright on `/resume`, `/cv`, and `/es/cv`, verify `pytest`/`ruff`/`bandit`/`reflex compile`, and commit Phase 2. _Requirements: R3.1–R3.3, R5.1_
 
 ### Phase 3 — Dynamic On-Demand PDF Customizer API (Railway FastAPI)
 - [ ] `3.1` Create `web/cv_api.py` exposing `GET /api/cv.pdf` (`role`, `lang`, `sections`) with strict parameter validation and cached Typst PDF compilation. _Requirements: R4.1, R4.2_
