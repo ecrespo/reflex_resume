@@ -6,6 +6,25 @@ Versioning](https://semver.org): **major** for a redesign or a change in the sit
 **minor** for a new page, section or feature, **patch** for fixes, data refreshes and new blog
 posts.
 
+## 1.1.0 — 2026-12-05
+
+- Dynamic role-tailored CV generator (`/cv` and `/es/cv`): assembles ATS-friendly 2-page PDFs
+  directly from repository data (`resume_data`, `home_data`, `repositories_data`, `packages_data`,
+  `dev_dashboard.json`, `timeline.json`, `web/blog/paths.py`) for 6 roles (Forward Deployed
+  Engineer, AI Engineer, Backend Engineer, Full-stack Engineer, Data Engineer / Scientist, and
+  General) in English and Spanish using Typst (`utils/build_cvs.py`).
+- Inline PDF viewer powered by `reflex-pdfslick` (PDF.js + Zustand) with page navigation, zoom,
+  thumbnails, print and download controls, alongside a print-ready bilingual web preview.
+- On-demand Starlette API endpoint (`GET /api/cv.pdf`) with LRU-cached Typst compilation and
+  interactive section toggles on `/cv` (default presets serve static CDN PDFs; custom section sets
+  compile dynamically).
+- Resume & Sidebar: added role-based PDF download bar on `/resume` and replaced the legacy static
+  sidebar download button with `View CV by Role` (`/cv`).
+- Data quality & tests: centralized `CONTACT_DATA`, enriched `skills_data` / `SKILL_LEVELS` with
+  2026 stack (`MCP`, `TypeScript`, `React`, `uv`, `pytest`, `Ruff`, `OpenTelemetry`), added
+  `WORK_EXPERIENCE_META`, deterministic certification classifier (178/178 coverage), and expanded
+  the test suite to 70 passing tests.
+
 ## 1.0.2 — 2026-12-05
 
 - Dev Dashboard Stats: refreshed GitHub EDA as of 2026-12-05 (4,365 hand-written commits across 163
