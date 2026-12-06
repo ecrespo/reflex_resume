@@ -37,14 +37,16 @@ PROFILE_SUMMARY = [
     },
     {
         "en": (
-            "Today most of my work is agentic AI and data visualization: a multi-agent framework "
-            "on LangGraph, an agentic terminal in Go, MCP servers, silverpoint (a charting "
-            "library for React, Vue, Angular, Reflex and twelve hosts such as Power BI, Tableau "
-            "and Jupyter), and Reflex components that bring React libraries to Python."
+            "Today most of my work is agentic AI, developer tools and data visualization: a "
+            "multi-agent framework on LangGraph, an agentic terminal in Go, a Markdown-to-video "
+            "renderer with MCP and TTS (framedown), silverpoint (a charting library for React, "
+            "Vue, Angular, Reflex and twelve hosts such as Power BI, Tableau and Jupyter), and "
+            "Reflex components that bring React libraries to Python."
         ),
         "es": (
-            "Hoy la mayor parte de mi trabajo es IA agéntica y visualización de datos: un "
-            "framework multiagente sobre LangGraph, una terminal agéntica en Go, servidores MCP, "
+            "Hoy la mayor parte de mi trabajo es IA agéntica, herramientas de desarrollo y "
+            "visualización de datos: un framework multiagente sobre LangGraph, una terminal "
+            "agéntica en Go, un generador de video desde Markdown con MCP y TTS (framedown), "
             "silverpoint (una librería de gráficos para React, Vue, Angular, Reflex y doce hosts "
             "como Power BI, Tableau y Jupyter) y componentes de Reflex que llevan librerías de "
             "React a Python."
@@ -59,7 +61,7 @@ PROFILE_STATS = [
     },
     {
         "label": {"en": "Hand-written commits", "es": "Commits escritos a mano"},
-        "value": {"en": "3,990", "es": "3.990"},
+        "value": {"en": "4,365", "es": "4.365"},
     },
     {"label": {"en": "Packages on PyPI", "es": "Paquetes en PyPI"}, "value": str(count("pypi"))},
     {"label": {"en": "Packages on npm", "es": "Paquetes en npm"}, "value": str(count("npm"))},
@@ -81,16 +83,16 @@ PROJECTS = [
         "tags": ["Go", "MCP", "Anthropic SDK", "OpenAI SDK", "SQLite"],
         "facts": [
             {
-                "en": "336 commits in 72 days (September–November 2026)",
-                "es": "336 commits en 72 días (septiembre–noviembre de 2026)",
+                "en": "452 commits in 86 days (September–December 2026), 294 touching tests",
+                "es": "452 commits en 86 días (septiembre–diciembre de 2026), 294 con cambios en pruebas",
             },
             {
-                "en": "171 merge commits: every change lands through a branch",
-                "es": "171 commits de merge: cada cambio entra por una rama",
+                "en": "190 merge commits: every change lands through a branch",
+                "es": "190 commits de merge: cada cambio entra por una rama",
             },
             {
-                "en": "Speaks MCP and both the Anthropic and OpenAI SDKs",
-                "es": "Habla MCP y los SDK de Anthropic y de OpenAI",
+                "en": "Speaks MCP and both the Anthropic and OpenAI SDKs; v0.1.0 release candidates tagged",
+                "es": "Habla MCP y los SDK de Anthropic y de OpenAI; candidatos a versión v0.1.0 etiquetados",
             },
         ],
         "links": [("GitHub", f"{GITHUB_URL}/umbral")],
@@ -156,8 +158,8 @@ PROJECTS = [
         "tags": ["TypeScript", "React", "Vue", "Angular", "Reflex", "MCP"],
         "facts": [
             {
-                "en": "366 commits in 78 days across ten repositories (September–November 2026)",
-                "es": "366 commits en 78 días en diez repositorios (septiembre–noviembre de 2026)",
+                "en": "367 commits in 78 days across ten repositories (September–November 2026)",
+                "es": "367 commits en 78 días en diez repositorios (septiembre–noviembre de 2026)",
             },
             {
                 "en": "Ten npm packages under @silverpoint, version 0.11.2, with an MCP server for AI assistants",
@@ -172,6 +174,32 @@ PROJECTS = [
             ({"en": "Site", "es": "Sitio"}, "https://silverpointweb.vercel.app/"),
             ("GitHub", "https://github.com/ecrespo/silverpoint"),
             ("npm", "https://www.npmjs.com/org/silverpoint"),
+        ],
+    },
+    {
+        "name": "Framedown",
+        "tagline": {
+            "en": "Write Markdown, render video: Marp-style scenes with animation, TTS narration and multilingual subtitles.",
+            "es": "Escribe Markdown, renderiza video: escenas estilo Marp con animación, narración TTS y subtítulos multilingües.",
+        },
+        "tags": ["Python", "Markdown", "MCP", "Pydantic", "Textual", "Docker"],
+        "facts": [
+            {
+                "en": "250 commits in 8 days (November–December 2026), 157 of them touching tests",
+                "es": "250 commits en 8 días (noviembre–diciembre de 2026), 157 de ellos con cambios en pruebas",
+            },
+            {
+                "en": "Two packages on PyPI (framedown and framedown-kokoro, v0.1.1) and 2 tagged releases",
+                "es": "Dos paquetes en PyPI (framedown y framedown-kokoro, v0.1.1) y 2 versiones etiquetadas",
+            },
+            {
+                "en": "Ships an MCP server and agent skill for automated video generation",
+                "es": "Incluye un servidor MCP y una agent skill para generación automatizada de video",
+            },
+        ],
+        "links": [
+            ("GitHub", f"{GITHUB_URL}/framedown"),
+            ("PyPI", "https://pypi.org/project/framedown/"),
         ],
     },
     {
@@ -248,8 +276,9 @@ PROJECTS = [
 # Shown in order of impact on Dev Dashboard Stats.
 _ORDER = [
     "Prismal AI",
-    "Silverpoint",
     "Umbral",
+    "Silverpoint",
+    "Framedown",
     "Reflex agent stack",
     "Vigia EEW",
     "LangChain",
@@ -259,17 +288,18 @@ PROJECTS.sort(key=lambda project: _ORDER.index(project["name"]))
 
 # --------------------------------------------------------------------------- #
 # Activity of the main projects — sparkline_rows: [{"name", "readout", "points"}]
-# Hand-written commits per month, January 2024 to November 2026.
+# Hand-written commits per month, January 2024 to December 2026.
 # --------------------------------------------------------------------------- #
 
 _MONTHLY = {
-    "Prismal AI": [0] * 25 + [92, 119, 52, 59, 102, 44, 0, 0, 85, 82],
-    "Silverpoint": [0] * 32 + [134, 115, 117],
-    "Umbral": [0] * 32 + [99, 177, 60],
-    "Reflex agent stack": [0] * 33 + [298, 111],
-    "Vigia EEW": [0] * 29 + [7, 40, 0, 64, 6, 16],
-    "LangChain": [0, 0, 8] + [0] * 15 + [1] + [0] * 7 + [6, 2] + [0] * 7,
-    "LangGraph": [0] * 24 + [9, 2, 0, 2, 7, 0, 0, 0, 0, 0, 0],
+    "Prismal AI": [0] * 25 + [92, 119, 52, 59, 102, 44, 0, 0, 85, 82, 0],
+    "Umbral": [0] * 32 + [99, 177, 60, 116],
+    "Silverpoint": [0] * 32 + [134, 115, 118, 0],
+    "Framedown": [0] * 34 + [236, 14],
+    "Reflex agent stack": [0] * 33 + [298, 111, 0],
+    "Vigia EEW": [0] * 29 + [7, 40, 0, 64, 6, 16, 0],
+    "LangChain": [0, 0, 8] + [0] * 15 + [1] + [0] * 7 + [6, 2] + [0] * 8,
+    "LangGraph": [0] * 24 + [9, 2, 0, 2, 7, 0, 0, 0, 0, 0, 0, 0],
 }
 
 PROJECT_ACTIVITY = [
@@ -277,7 +307,7 @@ PROJECT_ACTIVITY = [
     for name, points in _MONTHLY.items()
 ]
 
-ACTIVITY_SPAN = {"en": "January 2024 – November 2026", "es": "enero de 2024 – noviembre de 2026"}
+ACTIVITY_SPAN = {"en": "January 2024 – December 2026", "es": "enero de 2024 – diciembre de 2026"}
 
 __all__ = [
     "ACTIVITY_SPAN",

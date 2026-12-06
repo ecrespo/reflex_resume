@@ -1,11 +1,11 @@
 """Repositories shown on the Portfolio page (`/portfolio`).
 
 Generated from the same git history as the Dev Dashboard Stats page: hand-written commits by the
-account owner across ecrespo and the prismal-ai organisation, as of 2026-11-28. Every repository
+account owner across ecrespo and the prismal-ai organisation, as of 2026-12-05. Every repository
 with commits in 2026 is listed, plus the older LangChain / LangGraph labs and data-science work.
 """
 
-DATA_AS_OF = "2026-11-28"
+DATA_AS_OF = "2026-12-05"
 YEAR = 2026
 
 CATEGORIES = [
@@ -38,10 +38,10 @@ REPOSITORIES = [
         "category": "ai",
         "description": "Local-first agentic terminal written in Go, with MCP tools and Anthropic / "
         "OpenAI providers.",
-        "commits_2026": 336,
-        "commits_total": 336,
+        "commits_2026": 452,
+        "commits_total": 452,
         "first": "2026-09-11",
-        "last": "2026-11-21",
+        "last": "2026-12-05",
         "tags": ["Go", "Anthropic", "MCP", "OpenAI", "SQLite"],
         "links": [("GitHub", "https://github.com/ecrespo/umbral")],
     },
@@ -881,6 +881,22 @@ REPOSITORIES = [
         "links": [("GitHub", "https://github.com/ecrespo/articulos-cienciadedatos")],
     },
     {
+        "name": "framedown",
+        "owner": "ecrespo",
+        "category": "tools",
+        "description": "Write Markdown, render video: Marp-style scenes become MP4/WebM/GIF with "
+        "animation, TTS narration and multilingual subtitles, plus an MCP server and agent skill.",
+        "commits_2026": 250,
+        "commits_total": 250,
+        "first": "2026-11-28",
+        "last": "2026-12-05",
+        "tags": ["Python", "MCP", "Pydantic", "Textual", "Docker"],
+        "links": [
+            ("GitHub", "https://github.com/ecrespo/framedown"),
+            ("PyPI", "https://pypi.org/project/framedown/"),
+        ],
+    },
+    {
         "name": "vigia-eew",
         "owner": "ecrespo",
         "category": "tools",
@@ -913,11 +929,11 @@ REPOSITORIES = [
         "owner": "ecrespo",
         "category": "sites",
         "description": "This site: resume, portfolio, blog and GitHub dashboard, built with Reflex.",
-        "commits_2026": 38,
-        "commits_total": 72,
+        "commits_2026": 45,
+        "commits_total": 79,
         "first": "2025-11-30",
-        "last": "2026-11-16",
-        "tags": ["Python", "Docker", "Reflex", "Tailwind", "Vercel"],
+        "last": "2026-12-05",
+        "tags": ["Python", "Docker", "Reflex", "Tailwind", "Vercel", "pytest"],
         "links": [
             ("GitHub", "https://github.com/ecrespo/reflex_resume"),
             ("Site", "https://reflexresume.vercel.app"),
@@ -928,8 +944,8 @@ REPOSITORIES = [
         "owner": "ecrespo",
         "category": "silverpoint",
         "description": "Documentation and showcase site for Silverpoint, built with Reflex.",
-        "commits_2026": 25,
-        "commits_total": 25,
+        "commits_2026": 26,
+        "commits_total": 26,
         "first": "2026-09-26",
         "last": "2026-11-28",
         "tags": ["Python", "Reflex", "Vercel"],
@@ -1347,6 +1363,10 @@ DESCRIPTIONS_ES = {
     "ecrespo/articulos-cienciadedatos": (
         "Notebooks de artículos del blog sobre ciencia de datos, como las cotizaciones del dólar "
         "desde Quandl."
+    ),
+    "ecrespo/framedown": (
+        "Escribe Markdown, renderiza video: escenas estilo Marp a MP4/WebM/GIF con animación, "
+        "narración TTS y subtítulos multilingües, con servidor MCP y agent skill."
     ),
     "ecrespo/vigia-eew": (
         "Agente de escritorio multiplataforma de alerta sísmica temprana en tiempo real: avisos "

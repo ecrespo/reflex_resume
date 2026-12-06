@@ -35,6 +35,12 @@ GITHUB_PACKAGES = {
     "ecrespo/skills": "Agent Skills (.skill)",
 }
 
+# Fallback GitHub repository URLs for registry packages whose metadata omits project_urls.
+REPOSITORY_OVERRIDES = {
+    "framedown": "https://github.com/ecrespo/framedown",
+    "framedown-kokoro": "https://github.com/ecrespo/framedown",
+}
+
 GITHUB_REPO = re.compile(r"github\.com[/:]([\w.-]+)/([\w.-]+?)(?:\.git)?(?:[/#?].*)?$", re.I)
 
 
@@ -61,7 +67,9 @@ def pypi_package(name: str) -> dict:
         if files
     )
     urls = info.get("project_urls") or {}
-    repo = github_url(*urls.values(), info.get("home_page"))
+    repo = github_url(*urls.values(), info.get("home_page")) or REPOSITORY_OVERRIDES.get(
+        info["name"]
+    )
     homepage = next(
         (
             u
