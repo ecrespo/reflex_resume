@@ -14,10 +14,10 @@ from pathlib import Path
 import reflex as rx
 
 from ..i18n import t
-from ..resume_data import social_media_data
+from ..resume_data import CONTACT_DATA, social_media_data
 
-OWNER = "Ernesto Crespo"
-EMAIL = "ecrespo@gmail.com"
+OWNER = CONTACT_DATA["name"]
+EMAIL = CONTACT_DATA["email"]
 SOURCE_URL = "https://github.com/ecrespo/reflex_resume"
 LICENSE_URL = f"{SOURCE_URL}/blob/main/LICENSE"
 
