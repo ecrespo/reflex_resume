@@ -3,6 +3,27 @@
 
 import re
 
+# Single source of truth for contact & profile metadata (shared by footer and CV generation).
+CONTACT_DATA = {
+    "name": "Ernesto Crespo",
+    "handle": "Seraph13",
+    "email": "ecrespo@gmail.com",
+    "location": {"en": "Guacara, Venezuela (UTC-4)", "es": "Guacara, Venezuela (UTC-4)"},
+    "work_mode": {"en": "Remote", "es": "Remoto"},
+    "website": "https://www.seraph.to",
+    "github": "https://github.com/ecrespo",
+    "gitlab": "https://gitlab.com/ecrespo",
+    "linkedin": "https://www.linkedin.com/in/ernestocrespo/",
+    "languages": [
+        {"name": {"en": "Spanish", "es": "Español"}, "level": {"en": "Native", "es": "Nativo"}},
+        {
+            "name": {"en": "English", "es": "Inglés"},
+            "level": {"en": "Professional working", "es": "Profesional / Intermedio"},
+        },
+    ],
+    "methodologies": ["Scrum", "Extreme Programming", "Clean Code", "CI/CD"],
+}
+
 education_data = ["Electrical Engineer", "Carabobo University, Venezuela", "2001"]
 
 work_experience_data = [
@@ -195,6 +216,171 @@ work_experience_data = [
     ],
 ]
 
+# Role-affinity metadata aligned 1:1 with `work_experience_data`, using the canonical profile
+# names from `dev_dashboard_data.PROFILE_OPTIONS`. `tier="core"` marks positions shown in full on
+# a 1–2 page CV; `tier="early"` marks earlier roles condensed into a compact summary unless the
+# target profile specifically needs them (e.g. Systems & Linux).
+WORK_EXPERIENCE_META: list[dict] = [
+    {
+        "id": "asistensi-se3",
+        "tier": "core",
+        "profiles": (
+            "Forward Deployed Engineer",
+            "Backend Engineer",
+            "Full-stack Engineer",
+            "AI Engineer",
+            "Data Engineer / Scientist",
+            "DevOps / Platform",
+        ),
+    },
+    {
+        "id": "asistensi-lead",
+        "tier": "core",
+        "profiles": (
+            "Forward Deployed Engineer",
+            "Backend Engineer",
+            "DevOps / Platform",
+            "Data Engineer / Scientist",
+        ),
+    },
+    {
+        "id": "talently-coach",
+        "tier": "core",
+        "profiles": ("Data Engineer / Scientist", "AI Engineer"),
+    },
+    {
+        "id": "escala24x7-aws",
+        "tier": "core",
+        "profiles": (
+            "Forward Deployed Engineer",
+            "Backend Engineer",
+            "Data Engineer / Scientist",
+            "DevOps / Platform",
+        ),
+    },
+    {
+        "id": "troc-bi",
+        "tier": "core",
+        "profiles": ("Data Engineer / Scientist", "Backend Engineer", "AI Engineer"),
+    },
+    {
+        "id": "pdvsa-senior",
+        "tier": "core",
+        "profiles": (
+            "Full-stack Engineer",
+            "Backend Engineer",
+            "Data Engineer / Scientist",
+            "Forward Deployed Engineer",
+        ),
+    },
+    {
+        "id": "pdvsa-maintenance",
+        "tier": "core",
+        "profiles": ("Systems & Linux", "DevOps / Platform", "Backend Engineer"),
+    },
+    {
+        "id": "infocentro-manager",
+        "tier": "core",
+        "profiles": ("Backend Engineer", "Full-stack Engineer", "Systems & Linux"),
+    },
+    {
+        "id": "cenditel-dev",
+        "tier": "early",
+        "profiles": ("Systems & Linux", "Backend Engineer", "Full-stack Engineer"),
+    },
+    {
+        "id": "0269-sysadmin",
+        "tier": "early",
+        "profiles": ("Systems & Linux", "DevOps / Platform"),
+    },
+    {
+        "id": "pdvsa-linux-instructor",
+        "tier": "early",
+        "profiles": ("Systems & Linux",),
+    },
+    {
+        "id": "pdvsa-software-architect",
+        "tier": "early",
+        "profiles": ("Backend Engineer", "Systems & Linux"),
+    },
+    {
+        "id": "pdvsa-sysadmin",
+        "tier": "early",
+        "profiles": ("Systems & Linux", "DevOps / Platform"),
+    },
+    {
+        "id": "pdvsa-livecd-lead",
+        "tier": "early",
+        "profiles": ("Systems & Linux", "Full-stack Engineer"),
+    },
+    {
+        "id": "pdvsa-gas-lead",
+        "tier": "early",
+        "profiles": ("Systems & Linux", "Backend Engineer"),
+    },
+    {
+        "id": "fundabit-lead",
+        "tier": "early",
+        "profiles": ("Full-stack Engineer", "Backend Engineer"),
+    },
+    {
+        "id": "fundabit-advisor",
+        "tier": "early",
+        "profiles": ("Full-stack Engineer", "Systems & Linux"),
+    },
+    {
+        "id": "ujap-professor",
+        "tier": "early",
+        "profiles": ("Systems & Linux",),
+    },
+    {
+        "id": "ujap-sysadmin",
+        "tier": "early",
+        "profiles": ("Systems & Linux", "DevOps / Platform"),
+    },
+    {
+        "id": "uc-professor",
+        "tier": "early",
+        "profiles": ("Systems & Linux",),
+    },
+    {
+        "id": "uc-ta",
+        "tier": "early",
+        "profiles": ("Systems & Linux",),
+    },
+]
+
+
+def experience_for_profile(profile: str | None = None, include_early: bool = False) -> list[dict]:
+    """Structured work experience filtered and annotated for a dashboard profile.
+
+    When `profile` is None or `"All profiles"`, returns all entries (filtered by `include_early`).
+    Otherwise keeps entries matching `profile`, preserving reverse-chronological order with
+    primary matches first.
+    """
+    all_profiles = not profile or profile == "All profiles"
+    rows = []
+    for item, meta in zip(work_experience_data, WORK_EXPERIENCE_META, strict=True):
+        if not include_early and meta["tier"] != "core":
+            continue
+        if not all_profiles and profile not in meta["profiles"]:
+            continue
+        title, company, period, responsibilities, tech_stack = item
+        rows.append(
+            {
+                "id": meta["id"],
+                "tier": meta["tier"],
+                "profiles": meta["profiles"],
+                "title": title,
+                "company": company,
+                "period": period,
+                "responsibilities": list(responsibilities),
+                "tech_stack": tech_stack or "",
+            }
+        )
+    return rows
+
+
 portfolio_data = {
     "edas": [
         [
@@ -227,20 +413,21 @@ portfolio_data = {
 }
 
 skills_data = [
-    ["Programming", "Python, R, Golang, Javascript, Julia, Nestjs"],
-    ["Data processing/wrangling", "SQL, Pandas, Numpy, Polars, Pyspark"],
-    ["Data visualization", "Matplotlib, Seaborn, Plotly, Bokeh"],
-    ["Dashboard", "Streamlit, Taipy, Dash, Reflex"],
+    ["Programming", "Python, Golang, TypeScript, JavaScript, R, Julia"],
+    ["Data processing/wrangling", "SQL, Pandas, NumPy, Polars, PySpark, DuckDB"],
+    ["Data visualization", "Silverpoint, D3, Matplotlib, Seaborn, Plotly, Bokeh"],
+    ["Dashboard", "Reflex, Streamlit, Dash, Taipy, Gradio"],
     ["Machine Learning", "scikit-learn"],
-    ["Deep Learning", "TensorFlow, Keras, PyTorch"],
-    ["IA", "Langchain, LangGraph, CrewAI, AutoGen, BeeAI"],
-    ["Web development", "Django, FastAPI, HTML, CSS"],
-    ["Model deployment", "Heroku, AWS, Digital Ocean"],
-    ["Operating System", "Linux, Window, MacOs"],
-    ["Low code tools", "Knime, Tableu, Power BI, N8N"],
-    ["Containers", "Docker, Docker-compose, Kubernetes"],
-    ["Serverless Development", "AWS Cloudformation, AWS SAM, Serverless"],
-    ["Database Engine", "PostgreSQL, MySQLdb, MongoDB", "DuckDB"],
+    ["Deep Learning", "PyTorch, TensorFlow, Keras"],
+    ["IA", "LangGraph, LangChain, MCP, OpenAI SDK, Anthropic SDK, Ollama, CrewAI, AutoGen, BeeAI"],
+    ["Web development", "FastAPI, Django, Flask, React, Vite, Tailwind CSS, NestJS, HTML, CSS"],
+    ["Developer tooling & QA", "uv, pytest, Ruff, GitHub Actions, OpenTelemetry, Pydantic"],
+    ["Model deployment", "AWS, Vercel, Railway, Digital Ocean, Heroku"],
+    ["Operating System", "Linux, Windows, macOS"],
+    ["Low code tools", "n8n, KNIME, Power BI, Tableau"],
+    ["Containers", "Docker, Docker Compose, Kubernetes"],
+    ["Serverless Development", "AWS CloudFormation, AWS SAM, Serverless Framework"],
+    ["Database Engine", "PostgreSQL, MongoDB, SQLite, DuckDB, Redis, MySQL"],
 ]
 
 social_media_data = [
@@ -396,6 +583,7 @@ ES = {
     "Deep Learning": "Deep learning",
     "IA": "IA",
     "Web development": "Desarrollo web",
+    "Developer tooling & QA": "Herramientas de desarrollo y QA",
     "Model deployment": "Despliegue de modelos",
     "Operating System": "Sistemas operativos",
     "Low code tools": "Herramientas low-code",
@@ -408,6 +596,7 @@ ES = {
     "Data viz": "Visualización",
     "ML / DL": "ML / DL",
     "Web dev": "Web",
+    "Tooling": "Herramientas",
     "OS": "SO",
     "Low code": "Low-code",
     "Serverless": "Serverless",

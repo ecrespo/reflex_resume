@@ -77,6 +77,7 @@ uv run python web/blog/rss.py    # regenerate assets/feed.xml (English) and asse
 uv run python utils/validate_links.py  # REWRITES old-blog links (Pelican www.seraph.to/<title>.html, ecrespo.github.io, Blogger blog.crespo.org.ve/YYYY/MM/…) to /blog/<slug>, fixes scheme-less links and image paths; --check reports only (exit 1), --external also curl-checks external links
 uv run python utils/fetch_certificates.py  # downloads missing certificate images into assets/certificates/
 uv run python utils/fetch_packages.py      # rewrites web/data/packages.json from PyPI (seraph13), npm (ecrespo, @silverpoint) and GitHub releases
+uv run python utils/build_cvs.py           # compiles all 12 role-tailored bilingual CV PDFs into assets/cv/ via Typst
 
 # Same checks as .github/workflows/ci.yml (runs on push/PR to develop and main)
 uv run pytest

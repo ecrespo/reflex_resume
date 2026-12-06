@@ -7,6 +7,7 @@ from web.blog.archives import archives_page
 from web.blog.blog import blog_list_page, blog_post_routes
 from web.blog.categories import categories_page
 from web.blog.tags import tags_page
+from web.components.cv_preview import cv_download_strip, cv_page_content
 from web.components.dev_dashboard import dev_dashboard
 from web.components.home_sections import profile_section, projects_section
 from web.components.layout import page_shell
@@ -22,6 +23,7 @@ from web.components.resume_sections import (
 )
 from web.components.skills_chart import skills_chart_section
 from web.components.theme import themed
+from web.cv_api import create_cv_api
 from web.i18n import LANGS, localize, page_title, t
 
 # --------------------------------------------------------------------------- #
@@ -68,6 +70,7 @@ def resume_page(lang: str = "en") -> rx.Component:
                 t(lang, "Resume", "Currículum"), class_name="text-4xl font-bold text-gray-800 mb-3"
             ),
             _resume_contents(lang),
+            cv_download_strip(lang),
             education_section(lang),
             work_experience_section(lang),
             skills_list_section(lang),
@@ -160,6 +163,16 @@ def dev_dashboard_page(lang: str = "en") -> rx.Component:
         # Tighter than the other pages: the dashboard is sized to fit one screen.
         main_class="px-3 pt-3 pb-1 md:px-6 md:pt-4 md:pb-1 w-full",
         content_class="w-full max-w-[1800px] mx-auto",
+    )
+
+
+def cv_page(lang: str = "en") -> rx.Component:
+    """`/cv` — interactive role-tailored PDF viewer and print-ready CV preview."""
+    return page_shell(
+        cv_page_content(lang),
+        active="/resume",
+        route="/cv",
+        lang=lang,
     )
 
 
@@ -349,6 +362,18 @@ app = rx.App(
                 -webkit-box-orient: vertical;
                 overflow: hidden;
             }
+            @media print {
+                aside, nav, footer, .no-print {
+                    display: none !important;
+                }
+                body, main, .cv-sheet {
+                    background: #ffffff !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    border: 0 !important;
+                    box-shadow: none !important;
+                }
+            }
             """),
     ],
 )
@@ -356,6 +381,9 @@ app = rx.App(
 # One silverpoint provider around every page: ground, substrate and the site
 # palette reach each chart and component without repeating them.
 app.extra_app_wraps[(10, "SilverpointProvider")] = lambda _stateful: themed()
+
+# On-demand dynamic CV PDF endpoint (`GET /api/cv.pdf`) mounted on Reflex's Starlette API.
+app.api_transformer = create_cv_api()
 
 # Google Analytics 4, mounted once above the pages. Settings live in
 # `google_analytics.toml`; the measurement id comes from the
@@ -373,6 +401,7 @@ rva.install(app)
 _PAGES = [
     ("/", home_page, "", ""),
     ("/resume", resume_page, "Resume", "Currículum"),
+    ("/cv", cv_page, "CV", "CV"),
     ("/portfolio", portfolio_page, "Portfolio", "Portafolio"),
     (
         "/dev-dashboard-stats",

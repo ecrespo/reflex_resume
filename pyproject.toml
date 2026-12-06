@@ -1,6 +1,6 @@
 [project]
 name = "reflex-resume"
-version = "1.0.2"
+version = "1.1.0"
 description = "Ernesto Crespo's web site"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -11,6 +11,8 @@ dependencies = [
     "reflex-google-analytics-reactjs>=0.1.0",
     "httpx>=0.28.1",
     "reflex-vercel-analytics>=0.1.0",
+    "typst>=0.15.2",
+    "reflex-pdfslick>=0.1.0",
 ]
 
 [dependency-groups]

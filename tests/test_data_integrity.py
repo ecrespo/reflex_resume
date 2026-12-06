@@ -132,3 +132,60 @@ def test_resume_data_present():
     assert len(resume_data.work_experience_data) > 0
     assert len(resume_data.skills_data) > 0
     assert len(resume_data.social_media_data) > 0
+
+
+def test_skills_data_shape_and_translations():
+    for row in resume_data.skills_data:
+        assert len(row) == 2, f"Expected [category, skills] pair, got {row}"
+        category, items = row
+        assert category in resume_data.ES
+        assert items.strip()
+
+
+def test_contact_data_single_source_of_truth():
+    contact = resume_data.CONTACT_DATA
+    assert contact["name"] == footer.OWNER
+    assert contact["email"] == footer.EMAIL
+    for key in ("website", "github", "gitlab", "linkedin"):
+        assert contact[key].startswith("https://")
+    assert set(contact["location"]) == {"en", "es"}
+    assert set(contact["work_mode"]) == {"en", "es"}
+    assert len(contact["languages"]) >= 2
+
+
+def test_work_experience_metadata_alignment_and_filtering():
+    canonical_profiles = set(dev_dashboard_data.PROFILE_OPTIONS[1:])
+    assert len(resume_data.WORK_EXPERIENCE_META) == len(resume_data.work_experience_data)
+
+    seen_ids: set[str] = set()
+    for meta in resume_data.WORK_EXPERIENCE_META:
+        assert meta["id"] not in seen_ids
+        seen_ids.add(meta["id"])
+        assert meta["tier"] in {"core", "early"}
+        assert meta["profiles"]
+        assert set(meta["profiles"]).issubset(canonical_profiles)
+
+    for profile in canonical_profiles:
+        core_rows = resume_data.experience_for_profile(profile, include_early=False)
+        all_rows = resume_data.experience_for_profile(profile, include_early=True)
+        assert len(core_rows) > 0
+        assert len(all_rows) >= len(core_rows)
+        assert all(row["tier"] == "core" for row in core_rows)
+
+
+def test_certification_classifier_covers_timeline():
+    canonical_profiles = set(dev_dashboard_data.PROFILE_OPTIONS[1:])
+    assert set(timeline_data.CERTIFICATION_PROFILE_RULES) == canonical_profiles
+
+    events = timeline_data.certifications_data["events"]
+    for event in events:
+        headline = ((event.get("text") or {}).get("headline") or "").strip()
+        profiles = timeline_data.classify_certification(headline)
+        assert profiles, f"Unclassified certification: {headline}"
+        assert set(profiles).issubset(canonical_profiles)
+
+    for profile in canonical_profiles:
+        top = timeline_data.certifications_for_profile(profile, limit=5)
+        assert len(top) > 0
+        dates = [(c["year"], c["month"]) for c in top]
+        assert dates == sorted(dates, reverse=True)

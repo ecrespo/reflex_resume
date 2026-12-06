@@ -1,5 +1,4 @@
 import reflex as rx
-import reflex_google_analytics_reactjs as rga
 from reflex_silverpoint_react import sp_avatar, sp_button, sp_card, sp_drawer
 
 from ..i18n import LANG_NAMES, LANGS, localize, t
@@ -150,19 +149,17 @@ def sidebar_content(lang: str = "en", route: str = "/") -> rx.Component:
             rel="noopener noreferrer",
             class_name=_LINK_CARD,
         ),
-        # Résumé download
+        # Role-tailored CV viewer & downloads
         rx.el.div(
-            # SpButton forwards no `download` attribute, so the file name comes
-            # from rx.download instead of an <a download>.
             sp_button(
-                t(lang, "Download Resume", "Descargar currículum"),
+                t(lang, "View CV by Role", "Ver CV por rol"),
+                href=localize("/cv", lang),
                 block=True,
-                on_click=[
-                    rga.event("resume_download", {"file_name": "ErnestoCrespo.pdf"}),
-                    rx.download(
-                        url="/Resume_Ernesto_Crespo_software.pdf", filename="ErnestoCrespo.pdf"
-                    ),
-                ],
+                label=t(
+                    lang,
+                    "View and download role-tailored CVs",
+                    "Ver y descargar CVs por rol",
+                ),
             ),
             class_name="w-full px-4",
         ),
