@@ -8,3 +8,8 @@ paths = ['''^public/''', '''^node_modules/''']
 [[allowlists]]
 description = "Example credentials published in old blog posts (2014 bit.ly post, 2016 GitLab runner post)"
 regexes = ['''R_172fe1dcf183470c85ce345aaa784cf9395''', '''6kN_Uo_j2YitsJkh7q94''']
+
+[[allowlists]]
+description = "GitHub owner/repo identifiers in cv_builder.py commit 35f9861db (matched generic-api-key via _key suffix)"
+paths = ['''^web/cv_builder\.py$''']
+regexes = ['''ecrespo/(silverpoint|framedown)''']

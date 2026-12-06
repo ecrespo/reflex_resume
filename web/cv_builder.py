@@ -43,7 +43,7 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     "Prismal ecosystem": {
         "name": "Prismal AI",
         "home_name": "Prismal AI",
-        "repo_key": "prismal-ai/prismal",
+        "repo_id": "prismal-ai/prismal",
         "url": "https://github.com/prismal-ai",
         "links": [
             {"label": "GitHub", "url": "https://github.com/prismal-ai"},
@@ -53,14 +53,14 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     "umbral": {
         "name": "Umbral",
         "home_name": "Umbral",
-        "repo_key": "ecrespo/umbral",
+        "repo_id": "ecrespo/umbral",
         "url": "https://github.com/ecrespo/umbral",
         "links": [{"label": "GitHub", "url": "https://github.com/ecrespo/umbral"}],
     },
     "Silverpoint ecosystem": {
         "name": "Silverpoint",
         "home_name": "Silverpoint",
-        "repo_key": "ecrespo/silverpoint",
+        "repo_id": "ecrespo/silverpoint",
         "url": "https://github.com/ecrespo/silverpoint",
         "links": [
             {"label": "GitHub", "url": "https://github.com/ecrespo/silverpoint"},
@@ -71,7 +71,7 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     "framedown": {
         "name": "Framedown",
         "home_name": "Framedown",
-        "repo_key": "ecrespo/framedown",
+        "repo_id": "ecrespo/framedown",
         "url": "https://github.com/ecrespo/framedown",
         "links": [
             {"label": "GitHub", "url": "https://github.com/ecrespo/framedown"},
@@ -81,7 +81,7 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     "vigia-eew": {
         "name": "Vigia EEW",
         "home_name": "Vigia EEW",
-        "repo_key": "ecrespo/vigia-eew",
+        "repo_id": "ecrespo/vigia-eew",
         "url": "https://github.com/ecrespo/vigia-eew",
         "links": [
             {"label": "GitHub", "url": "https://github.com/ecrespo/vigia-eew"},
@@ -90,7 +90,7 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     },
     "Reflex component suite": {
         "name": {"en": "Reflex Component Suite (38 repos)", "es": "Suite de componentes Reflex"},
-        "repo_key": None,
+        "repo_id": None,
         "summary": {
             "en": (
                 "37+ open-source Reflex wrappers published on PyPI bringing React visualization, "
@@ -107,7 +107,7 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     },
     "reflex-agentkit": {
         "name": "reflex-agentkit",
-        "repo_key": "ecrespo/reflex-agentkit",
+        "repo_id": "ecrespo/reflex-agentkit",
         "url": "https://github.com/ecrespo/reflex-agentkit",
         "links": [
             {"label": "GitHub", "url": "https://github.com/ecrespo/reflex-agentkit"},
@@ -116,13 +116,13 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     },
     "reflex-agentlens": {
         "name": "reflex-agentlens",
-        "repo_key": "ecrespo/reflex-agentlens",
+        "repo_id": "ecrespo/reflex-agentlens",
         "url": "https://github.com/ecrespo/reflex-agentlens",
         "links": [{"label": "GitHub", "url": "https://github.com/ecrespo/reflex-agentlens"}],
     },
     "reflex-mcphost": {
         "name": "reflex-mcphost",
-        "repo_key": "ecrespo/reflex-mcphost",
+        "repo_id": "ecrespo/reflex-mcphost",
         "url": "https://github.com/ecrespo/reflex-mcphost",
         "links": [
             {"label": "GitHub", "url": "https://github.com/ecrespo/reflex-mcphost"},
@@ -131,7 +131,7 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
     },
     "reflex_resume": {
         "name": "seraph.to (reflex_resume)",
-        "repo_key": "ecrespo/reflex_resume",
+        "repo_id": "ecrespo/reflex_resume",
         "url": "https://github.com/ecrespo/reflex_resume",
         "links": [
             {"label": "GitHub", "url": "https://github.com/ecrespo/reflex_resume"},
@@ -143,7 +143,7 @@ _PROJECT_META: dict[str, dict[str, Any]] = {
             "en": "LangChain & LangGraph Labs",
             "es": "Laboratorios de LangChain y LangGraph",
         },
-        "repo_key": "ecrespo/Langgraph_tutorials",
+        "repo_id": "ecrespo/Langgraph_tutorials",
         "url": "https://github.com/ecrespo/Langgraph_tutorials",
         "links": [{"label": "GitHub", "url": "https://github.com/ecrespo/Langgraph_tutorials"}],
     },
@@ -332,11 +332,11 @@ def _project_description(impact_key: str, meta: dict, lang: str) -> str:
     home_name = meta.get("home_name")
     if home_name and home_name in _HOME_BY_NAME:
         return pick(_HOME_BY_NAME[home_name]["tagline"], lang)
-    repo_key = meta.get("repo_key")
-    if repo_key and repo_key in _REPOS_BY_KEY:
-        if lang == "es" and repo_key in repositories_data.DESCRIPTIONS_ES:
-            return repositories_data.DESCRIPTIONS_ES[repo_key]
-        return _REPOS_BY_KEY[repo_key]["description"]
+    repo_id = meta.get("repo_id")
+    if repo_id and repo_id in _REPOS_BY_KEY:
+        if lang == "es" and repo_id in repositories_data.DESCRIPTIONS_ES:
+            return repositories_data.DESCRIPTIONS_ES[repo_id]
+        return _REPOS_BY_KEY[repo_id]["description"]
     return ""
 
 
@@ -346,9 +346,9 @@ def _project_tags(meta: dict) -> list[str]:
     home_name = meta.get("home_name")
     if home_name and home_name in _HOME_BY_NAME:
         return list(_HOME_BY_NAME[home_name]["tags"])
-    repo_key = meta.get("repo_key")
-    if repo_key and repo_key in _REPOS_BY_KEY:
-        return list(_REPOS_BY_KEY[repo_key]["tags"])
+    repo_id = meta.get("repo_id")
+    if repo_id and repo_id in _REPOS_BY_KEY:
+        return list(_REPOS_BY_KEY[repo_id]["tags"])
     return []
 
 
