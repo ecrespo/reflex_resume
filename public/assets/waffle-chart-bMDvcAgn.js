@@ -1,0 +1,1 @@
+import{t as e}from"./chunk-U5UHED6F-DOSkVC4z.js";import{k as t}from"./catalog-Cqza0M3E.js";var n=e(t);export{n as WaffleChart};

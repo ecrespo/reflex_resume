@@ -25,6 +25,12 @@
     <loc>http://localhost:3000/es/portfolio</loc>
   </url>
   <url>
+    <loc>http://localhost:3000/presentations</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/es/presentations</loc>
+  </url>
+  <url>
     <loc>http://localhost:3000/dev-dashboard-stats</loc>
   </url>
   <url>

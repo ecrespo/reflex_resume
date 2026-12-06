@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link rel="preload" as="image" href="/ec_drawing.jpg"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link as="style" href="/assets/__reflex_global_styles-DFr5-oK6.css" rel="preload"/><title>Presentations | Seraph</title><meta content="favicon.ico" property="og:image"/><link rel="modulepreload" href="/assets/manifest-a97567bf.js"/><link rel="modulepreload" href="/assets/entry.client-Ca-iOBPd.js"/><link rel="modulepreload" href="/assets/rolldown-runtime-BWaJ3C7D.js"/><link rel="modulepreload" href="/assets/errorBoundaries-G82J6XVY.js"/><link rel="modulepreload" href="/assets/react-dom-DG6WMluz.js"/><link rel="modulepreload" href="/assets/root-DcNv2FiC.js"/><link rel="modulepreload" href="/assets/createLucideIcon-BcGxAYX9.js"/><link rel="modulepreload" href="/assets/reflex-env-DmQ1m_by.js"/><link rel="modulepreload" href="/assets/code-BJyOv6jI.js"/><link rel="modulepreload" href="/assets/_presentations_._index-DcaoeNpW.js"/><link rel="modulepreload" href="/assets/rss-CWHf6fXj.js"/><link rel="modulepreload" href="/assets/web-UOTRwbG7.js"/><link rel="modulepreload" href="/assets/chunk-U5UHED6F-DOSkVC4z.js"/><link rel="modulepreload" href="/assets/catalog-Cqza0M3E.js"/><link rel="modulepreload" href="/assets/chunk-LG6EDMUT-DmnrLYL_.js"/><script>
+// Only run in browser environment, not during SSR
+if (typeof document !== 'undefined') {
+    try {
+        const theme = localStorage.getItem("theme") || 'light';
+        const systemPreference = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const resolvedTheme = theme === "system" ? systemPreference : theme;
+
+        // Apply theme immediately - blocks until complete
+        // Use classList to avoid overwriting other classes
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(resolvedTheme);
+        document.documentElement.style.colorScheme = resolvedTheme;
+
+    } catch (e) {
+        // Fallback to system preference on any error (resolve "system" to actual theme)
+        const fallbackTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(fallbackTheme);
+        document.documentElement.style.colorScheme = fallbackTheme;
+    }
+}
+</script><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/><style>
+            html {
+                scroll-behavior: smooth;
+            }
+            body, .radix-themes {
+                font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+                --default-font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+                --heading-font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+            }
+            /* TimelineJS sets its own sans fonts; icons keep the tl-icons font. */
+            .tl-timeline :is(h1, h2, h3, h4, h5, h6, p, a, span, div, blockquote):not([class*="tl-icon"]),
+            .sp-timeline .tl-timeline h3.tl-headline-date {
+                font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif !important;
+            }
+            /* silverpoint's skin sets its display font on the slide arrows too,
+               which turns the tl-icons glyphs into empty boxes. */
+            .sp-timeline .tl-timeline div.tl-slidenav-icon {
+                font-family: 'tl-icons' !important;
+            }
+            /* Tags keep their hand-drawn frame but drop the hatched tone. */
+            .sp-tag > [part="sp-tone"] {
+                display: none;
+            }
+            /* Blog posts (`.post-content`): the site's inks on the cream page,
+               EB Garamond for prose, a monospace only for code. rx.markdown renders
+               Radix Themes elements (rt-Text, rt-Link, rt-Code) and the code
+               highlighter writes its colours inline, hence the specificity and the
+               few !important. Inks: theme.SITE_PALETTE. */
+            .post-content {
+                --post-ink: #1F3D36;
+                --post-muted: #3E6A5E;
+                --post-accent: #2F6F86;
+                --post-green: #2C6355;
+                --post-rule: #5C7B71;
+                --post-mint: #DFF1EC;
+                --post-paper: #FBF8EF;
+                color: var(--post-ink);
+                font-size: 1.125rem;
+                line-height: 1.75;
+                overflow-wrap: anywhere;
+            }
+            .post-content .prose {
+                max-width: none;
+            }
+            .post-content :is(h1, h2, h3, h4, h5, h6) {
+                font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+                color: var(--post-ink);
+                line-height: 1.25;
+                letter-spacing: normal;
+            }
+            .post-content h1 { font-size: 1.875rem; font-weight: 700; margin: 2.25rem 0 1rem; }
+            .post-content h2 {
+                font-size: 1.5rem; font-weight: 600; margin: 2rem 0 0.75rem;
+                padding-bottom: 0.35rem; border-bottom: 1px solid rgba(92, 123, 113, 0.35);
+            }
+            .post-content h3 { font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+            .post-content :is(h4, h5, h6) {
+                font-size: 1.1rem; font-weight: 600; font-style: italic; margin: 1.25rem 0 0.5rem;
+            }
+            .post-content :is(p, li, td, th, .rt-Text) {
+                font-family: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+                font-size: 1.125rem;
+                line-height: 1.75;
+                color: var(--post-ink);
+            }
+            .post-content p { margin: 0 0 1.1rem; }
+            .post-content :is(strong, b) { font-weight: 600; color: var(--post-ink); }
+            .post-content :is(a, .rt-Link) {
+                color: var(--post-accent);
+                text-decoration: underline;
+                text-decoration-thickness: 1px;
+                text-underline-offset: 3px;
+                text-decoration-color: rgba(47, 111, 134, 0.45);
+                transition: color 0.15s, text-decoration-color 0.15s;
+            }
+            .post-content :is(a, .rt-Link):hover {
+                color: var(--post-green);
+                text-decoration-color: currentColor;
+            }
+            .post-content :is(ul, ol) { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+            .post-content ul { list-style: disc; }
+            .post-content ol { list-style: decimal; }
+            .post-content li { margin: 0.3rem 0; padding-left: 0.25rem; }
+            .post-content li::marker { color: var(--post-green); }
+            .post-content li > :is(p, .rt-Text) { margin: 0; }
+            /* Inline code: a mint chip in the ink, without the backticks. */
+            .post-content :not(pre) > code,
+            .post-content .rt-Code {
+                font-family: 'Fira Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+                font-size: 0.8em;
+                font-weight: 400;
+                color: var(--post-ink);
+                background: var(--post-mint);
+                border: 1px solid rgba(92, 123, 113, 0.3);
+                border-radius: 3px;
+                padding: 0.05em 0.35em;
+            }
+            .post-content code::before,
+            .post-content code::after {
+                content: none !important;
+            }
+            /* Code blocks: paper with a hairline frame, like the site's cards. */
+            .post-content pre {
+                background: var(--post-paper) !important;
+                border: 1px solid var(--post-rule);
+                border-left: 3px solid var(--post-green);
+                border-radius: 4px !important;
+                padding: 1rem 1.25rem !important;
+                margin: 1.25rem 0 1.5rem !important;
+                font-size: 0.875rem;
+                line-height: 1.6 !important;
+                overflow-x: auto;
+            }
+            .post-content pre code {
+                background: transparent !important;
+                border: 0;
+                padding: 0;
+                font-size: inherit;
+                white-space: pre !important;
+            }
+            .post-content blockquote {
+                margin: 1.25rem 0;
+                padding: 0.5rem 1.25rem;
+                border-left: 3px solid var(--post-green);
+                background: rgba(223, 241, 236, 0.45);
+                color: var(--post-muted);
+                font-style: italic;
+            }
+            .post-content blockquote :is(p, .rt-Text) { color: var(--post-muted); margin: 0.25rem 0; }
+            .post-content img {
+                display: block;
+                max-width: 100%;
+                height: auto;
+                margin: 1.5rem auto;
+                border: 1px solid rgba(92, 123, 113, 0.35);
+                border-radius: 4px;
+                background: #FFFFFF;
+            }
+            .post-content iframe {
+                display: block;
+                max-width: 100%;
+                margin: 1.5rem auto;
+                border: 1px solid rgba(92, 123, 113, 0.35);
+                border-radius: 4px;
+            }
+            .post-content table {
+                display: block;
+                max-width: 100%;
+                overflow-x: auto;
+                border-collapse: collapse;
+                margin: 1.25rem 0 1.5rem;
+            }
+            .post-content :is(th, td) {
+                border: 1px solid rgba(92, 123, 113, 0.45);
+                padding: 0.4rem 0.75rem;
+                text-align: left;
+                vertical-align: top;
+                font-size: 1rem;
+            }
+            .post-content th { background: var(--post-mint); font-weight: 600; }
+            .post-content tr:nth-child(even) td { background: rgba(251, 248, 239, 0.7); }
+            .post-content hr {
+                border: 0;
+                border-top: 1px solid rgba(92, 123, 113, 0.45);
+                margin: 2rem 0;
+            }
+            .line-clamp-3 {
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            @media print {
+                aside, nav, footer, .no-print {
+                    display: none !important;
+                }
+                body, main, .cv-sheet {
+                    background: #ffffff !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    border: 0 !important;
+                    box-shadow: none !important;
+                }
+            }
+            </style><link href="/assets/__reflex_global_styles-DFr5-oK6.css" rel="stylesheet" type="text/css"/><link rel="stylesheet" href="/assets/createLucideIcon-Be6mvhFH.css"/><link rel="stylesheet" href="/assets/rss-C6k6Fw7C.css"/><link rel="stylesheet" href="/assets/web-qq_WjTlZ.css"/></head><body><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false" data-react-aria-top-layer="true"></section><div data-is-root-theme="true" data-accent-color="indigo" data-gray-color="slate" data-has-background="true" data-panel-background="translucent" data-radius="medium" data-scaling="100%" class="radix-themes css-0"><style data-emotion="css 17rg0dp">.css-17rg0dp{position:fixed;width:100vw;height:0;}</style><div title="Connection Error: " class="css-17rg0dp"></div><div class="flex min-h-screen bg-[#f5f5dc]" lang="en"><div class="md:hidden"><dialog class="sp-ui sp-drawer sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="2" id="mobile-sidebar--dialog" aria-label="Profile" data-state="closed" data-side="start" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E;--sp-ui-drawer-extent:15rem"><span part="sp-frame" data-kind="card" aria-hidden="true"></span><div class="sp-ui-overlay-header"><button type="button" class="sp-ui-icon-button" aria-label="Close"><svg part="sp-mark" data-glyph="cross" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5,4.5L11.5,11.5M11.5,4.5L4.5,11.5"></path></svg></button></div><span part="sp-rule" aria-hidden="true"></span><div class="sp-ui-overlay-body"><div class="flex flex-col items-center pt-6 px-4 w-full pb-4 min-h-full"><div class="mb-4 text-center"><h1 class="text-[1.7rem] font-semibold text-[#1F3D36] mb-0.5 tracking-tight">Ernesto Crespo.</h1><p class="italic text-[#3E6A5E] text-base tracking-wide">Seraph13</p></div><div class="mb-4"><span class="sp-ui sp-avatar sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="0" data-shape="circle" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E;--sp-ui-avatar-size:96px"><span part="sp-frame" data-kind="round" aria-hidden="true"></span><img class="sp-ui-avatar-image" src="/ec_drawing.jpg" alt="Ernesto Crespo"/></span></div><article class="sp-ui sp-card sp-ground-silverpoint w-full mb-3" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="0" aria-label="Summary" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="card" aria-hidden="true"></span><div class="sp-ui-card-header"><h2 class="sp-ui-card-title">Summary</h2></div><span part="sp-rule" aria-hidden="true"></span><div class="sp-ui-card-body"><ul class="list-none m-0 p-0"><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Electrical Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Python Developer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">AI Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Data analyst.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Data Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">AWS Cloud Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Data Scientist.</span></li></ul></div></article><a class="block w-full mb-3 hover:shadow-md transition-shadow rounded-lg" rel="noopener noreferrer" href="https://www.linkedin.com/in/ernestocrespo/" target="_blank"><section class="sp-ui sp-card sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="card" aria-hidden="true"></span><div class="sp-ui-card-body"><div class="flex items-center gap-2"><div class="rx-Html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="#0077b5" aria-hidden="true">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </div><div class="flex-1"><p class="font-bold text-gray-900 text-sm mb-0">Ernesto Crespo</p><p class="text-xs text-gray-600 mb-0">View LinkedIn Profile</p></div></div></div></section></a><div class="w-full px-4"><a class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="0" href="/cv" aria-label="View and download role-tailored CVs" data-variant="default" data-block="true" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label">View CV by Role</span></a></div><nav aria-label="Language" class="w-full flex justify-end gap-1.5 mt-auto pt-4 px-1"><span aria-current="true" aria-label="English (current language)" class="inline-flex items-center gap-1.5 px-1.5 py-1 rounded border text-xs tracking-wide transition-colors border-[#2F6F86] bg-white/70 text-[#1F3D36]" title="English"><div class="rx-Html flex shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="27" height="18" aria-hidden="true">
+            <rect width="60" height="40" fill="#012169"/>
+            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/>
+            <path d="M0,0 L30,20 M60,0 L30,20 M0,40 L30,20 M60,40 L30,20" stroke="#C8102E" stroke-width="3"/>
+            <path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"/>
+            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/>
+        </svg>
+    </div><span class="font-semibold">EN</span></span><style data-emotion="css 14p5ouv">.css-14p5ouv{hreflang:es;}</style><a aria-label="Read this page in Español" class="inline-flex items-center gap-1.5 px-1.5 py-1 rounded border text-xs tracking-wide transition-colors border-transparent text-[#3E6A5E] hover:border-[#5C7B71]/60 hover:text-[#1F3D36] css-14p5ouv" title="Español" href="/es/presentations" data-discover="true"><div class="rx-Html flex shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="27" height="18" aria-hidden="true">
+            <rect width="60" height="40" fill="#AA151B"/>
+            <rect y="10" width="60" height="20" fill="#F1BF00"/>
+        </svg>
+    </div><span class="font-semibold">ES</span></a></nav></div></div></dialog></div><aside class="hidden md:flex w-60 min-h-screen bg-[#DFF1EC] flex-shrink-0 flex-col fixed left-0 top-0 h-full overflow-y-auto border-r border-[#5C7B71]/60"><div class="flex flex-col items-center pt-6 px-4 w-full pb-4 min-h-full"><div class="mb-4 text-center"><h1 class="text-[1.7rem] font-semibold text-[#1F3D36] mb-0.5 tracking-tight">Ernesto Crespo.</h1><p class="italic text-[#3E6A5E] text-base tracking-wide">Seraph13</p></div><div class="mb-4"><span class="sp-ui sp-avatar sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="0" data-shape="circle" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E;--sp-ui-avatar-size:96px"><span part="sp-frame" data-kind="round" aria-hidden="true"></span><img class="sp-ui-avatar-image" src="/ec_drawing.jpg" alt="Ernesto Crespo"/></span></div><article class="sp-ui sp-card sp-ground-silverpoint w-full mb-3" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="0" aria-label="Summary" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="card" aria-hidden="true"></span><div class="sp-ui-card-header"><h2 class="sp-ui-card-title">Summary</h2></div><span part="sp-rule" aria-hidden="true"></span><div class="sp-ui-card-body"><ul class="list-none m-0 p-0"><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Electrical Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Python Developer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">AI Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Data analyst.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Data Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">AWS Cloud Engineer.</span></li><li class="flex items-start mb-1.5 last:mb-0"><span class="text-[#2C6355] text-xl leading-none mr-2 align-middle inline-block">•</span><span class="text-gray-700 font-medium text-sm">Data Scientist.</span></li></ul></div></article><a class="block w-full mb-3 hover:shadow-md transition-shadow rounded-lg" rel="noopener noreferrer" href="https://www.linkedin.com/in/ernestocrespo/" target="_blank"><section class="sp-ui sp-card sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="card" aria-hidden="true"></span><div class="sp-ui-card-body"><div class="flex items-center gap-2"><div class="rx-Html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="#0077b5" aria-hidden="true">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </div><div class="flex-1"><p class="font-bold text-gray-900 text-sm mb-0">Ernesto Crespo</p><p class="text-xs text-gray-600 mb-0">View LinkedIn Profile</p></div></div></div></section></a><div class="w-full px-4"><a class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="0" href="/cv" aria-label="View and download role-tailored CVs" data-variant="default" data-block="true" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label">View CV by Role</span></a></div><nav aria-label="Language" class="w-full flex justify-end gap-1.5 mt-auto pt-4 px-1"><span aria-current="true" aria-label="English (current language)" class="inline-flex items-center gap-1.5 px-1.5 py-1 rounded border text-xs tracking-wide transition-colors border-[#2F6F86] bg-white/70 text-[#1F3D36]" title="English"><div class="rx-Html flex shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="27" height="18" aria-hidden="true">
+            <rect width="60" height="40" fill="#012169"/>
+            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/>
+            <path d="M0,0 L30,20 M60,0 L30,20 M0,40 L30,20 M60,40 L30,20" stroke="#C8102E" stroke-width="3"/>
+            <path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"/>
+            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/>
+        </svg>
+    </div><span class="font-semibold">EN</span></span><a aria-label="Read this page in Español" class="inline-flex items-center gap-1.5 px-1.5 py-1 rounded border text-xs tracking-wide transition-colors border-transparent text-[#3E6A5E] hover:border-[#5C7B71]/60 hover:text-[#1F3D36] css-14p5ouv" title="Español" href="/es/presentations" data-discover="true"><div class="rx-Html flex shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="27" height="18" aria-hidden="true">
+            <rect width="60" height="40" fill="#AA151B"/>
+            <rect y="10" width="60" height="20" fill="#F1BF00"/>
+        </svg>
+    </div><span class="font-semibold">ES</span></a></nav></div></aside><div class="flex-1 flex flex-col min-w-0 bg-[#f5f5dc] min-h-screen md:ml-60"><nav class="w-full h-14 bg-[#DFF1EC] flex items-center flex-shrink-0 z-20 sticky top-0 border-b border-[#5C7B71]/60"><div class="flex flex-row gap-6 items-center overflow-x-auto w-full px-4 md:px-8 h-full no-scrollbar"><div class="md:hidden flex-shrink-0"><button class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" type="button" aria-label="Open profile menu" data-variant="default" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label">Menu</span></button></div><a class="[font-variant:small-caps] text-[1.05rem] tracking-wide text-[#1F3D36] hover:text-[#2F6F86] underline-offset-4 decoration-1 decoration-[#2F6F86] hover:underline transition-colors whitespace-nowrap" href="/" data-discover="true">Home</a><a class="[font-variant:small-caps] text-[1.05rem] tracking-wide text-[#1F3D36] hover:text-[#2F6F86] underline-offset-4 decoration-1 decoration-[#2F6F86] hover:underline transition-colors whitespace-nowrap" href="/resume" data-discover="true">Resume</a><a class="[font-variant:small-caps] text-[1.05rem] tracking-wide text-[#1F3D36] hover:text-[#2F6F86] underline-offset-4 decoration-1 decoration-[#2F6F86] hover:underline transition-colors whitespace-nowrap" href="/portfolio" data-discover="true">Portfolio</a><a aria-current="page" class="[font-variant:small-caps] text-[1.05rem] tracking-wide text-[#1F3D36] hover:text-[#2F6F86] underline-offset-4 decoration-1 decoration-[#2F6F86] hover:underline transition-colors whitespace-nowrap underline decoration-2 text-[#2F6F86]" href="/presentations" data-discover="true">Presentations</a><a class="[font-variant:small-caps] text-[1.05rem] tracking-wide text-[#1F3D36] hover:text-[#2F6F86] underline-offset-4 decoration-1 decoration-[#2F6F86] hover:underline transition-colors whitespace-nowrap" href="/blog" data-discover="true">Blog</a><a class="[font-variant:small-caps] text-[1.05rem] tracking-wide text-[#1F3D36] hover:text-[#2F6F86] underline-offset-4 decoration-1 decoration-[#2F6F86] hover:underline transition-colors whitespace-nowrap" href="/dev-dashboard-stats" data-discover="true">Dev Dashboard Stats</a></div></nav><main class="p-4 md:p-8 lg:p-16 w-full"><div class="container mx-auto"><section class="w-full"><header><h1 class="text-4xl font-bold text-[#1F3D36] mb-2">Presentations &amp; Talks</h1><p class="text-base text-[#3E6A5E] mb-6 max-w-3xl">20 years of technical talks, workshops, Marp decks with live charts, PDF slides, and video demos (2006–2026).</p></header><section class="sp-ui sp-card sp-ground-silverpoint mb-10 scroll-mt-20" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="5" id="presentations-stage" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="card" aria-hidden="true"></span><div class="sp-ui-card-body"><div class="w-full"><div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4"><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center mb-1"><span class="text-xs font-semibold uppercase tracking-wider text-[#2F6F86] tabular-nums">2026-12-06</span><span class="text-[#5C7B71]/70 mx-1"> · </span><span class="text-xs font-medium text-[#3E6A5E]">Silverpoint Series</span></div><h2 class="text-2xl md:text-3xl font-bold text-[#1F3D36] leading-tight">Live Markdown Decks with Silverpoint</h2><p class="text-base text-[#3E6A5E] mt-1.5 max-w-3xl">Interactive Marp slide deck running inside Reflex with hydrated Silverpoint charts, keyboard navigation, fragments, and presenter notes.</p></div><div class="flex flex-col items-start md:items-end gap-2 flex-shrink-0"><div class="flex flex-wrap items-center gap-3"><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline text-sm font-medium whitespace-nowrap" href="/blog/silverpoint_serie_22" data-discover="true">Read blog post →</a><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline text-sm font-medium whitespace-nowrap" rel="noopener noreferrer" href="https://github.com/ecrespo/silverpoint" target="_blank">Repository ↗</a></div></div></div><div class="w-full"><div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#DFF1EC] border border-[#5C7B71]/40 rounded-t-lg"><span class="text-sm font-medium text-[#1F3D36] tabular-nums">Slide <!-- -->1<!-- --> / <!-- -->1</span><div class="flex items-center gap-3"><span class="hidden md:inline text-xs text-[#3E6A5E]">Keys: ←/→ navigate · o overview · f fullscreen · n notes</span><button class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" type="button" aria-label="Toggle presenter notes" data-variant="default" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label">Presenter notes</span></button></div></div><div class="w-full p-2 md:p-4 border-x border-b border-[#5C7B71]/40 rounded-b-lg bg-[#FBF8EF]" id="presentations-marp-viewer"><div class="sp-deck sp-ground-silverpoint" part="sp-deck" role="region" aria-roledescription="slide deck" aria-label="Live Markdown Decks with Silverpoint" tabindex="0" data-substrate="cream" data-mode="ink" data-sp-page="1" data-sp-step="0" data-sp-overview="false"><style>div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section {
+  width: 1280px;
+  height: 720px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+
+  scroll-snap-align: center center;
+
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section::after {
+  bottom: 0;
+  content: attr(data-marpit-pagination);
+  padding: inherit;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section:not([data-marpit-pagination])::after {
+  display: none;
+}/* Normalization */div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section :where(h1) {
+  font-size: 2em;
+  margin-block: 0.67em;
+}div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section section:where(h1) {
+  --marpit-root-font-size: 2em;
+}div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section video::-webkit-media-controls {
+  will-change: transform;
+}@page {
+  size: 1280px 720px;
+  margin: 0;
+}@media print {html, body {
+  background-color: #fff;
+  margin: 0;
+  page-break-inside: avoid;
+  break-inside: avoid-page;
+}
+  div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section * {
+    -webkit-print-color-adjust: exact !important;
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    transition: none !important;
+  }
+
+  div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg[data-marpit-svg] {
+    display: block;
+    height: 100vh;
+    width: 100vw;
+  }
+}
+/* @theme silverpoint */
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--sp-font-display);
+  font-size: 30px;
+  line-height: 1.3;
+  padding: 64px 80px;
+  color: var(--sp-text);
+  background-color: var(--sp-substrate);
+  background-image: var(--sp-deck-backdrop, none);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  font-kerning: normal;
+}
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section {
+  --marpit-root-font-size: 30px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h1, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h2, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h3, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h4, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h5, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h6 {
+  color: var(--sp-text);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 24px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h1 {
+  font-size: 64px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h2 {
+  font-size: 48px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h3 {
+  font-size: 36px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h4, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h5, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section h6 {
+  font-size: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section p {
+  margin: 0 0 20px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section ul, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section ol {
+  margin: 0 0 20px;
+  padding-left: 40px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section ul {
+  list-style: disc;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section ol {
+  font-variant-numeric: tabular-nums;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section li::marker {
+  color: var(--sp-ink);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section a {
+  color: var(--sp-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section strong {
+  font-weight: 500;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section em {
+  font-style: italic;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section blockquote {
+  margin: 0 0 20px;
+  padding: 0 0 0 24px;
+  border-left: 2px solid var(--sp-rule);
+  color: var(--sp-text-muted);
+  font-style: italic;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section table {
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--sp-rule);
+  border-bottom: 1px solid var(--sp-rule);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section th {
+  font-size: 22px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--sp-rule);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section td {
+  padding: 8px 16px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section code {
+  font-family: var(--sp-font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--sp-ink-secondary);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section pre {
+  font-family: var(--sp-font-display);
+  font-size: 24px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--sp-rule);
+  outline: 1px solid var(--sp-rule);
+  outline-offset: 4px;
+  margin: 4px 4px 24px;
+  padding: 20px 28px;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section :not(pre) > code {
+  border: 1px solid var(--sp-rule);
+  border-radius: 2px;
+  padding: 0 6px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section pre code {
+  color: var(--sp-text);
+  font-size: inherit;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section img {
+  max-width: 100%;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section header, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section footer {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sp-text-muted);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section:has(> header) {
+  padding-top: 104px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section header {
+  top: 24px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sp-rule);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section footer {
+  bottom: 24px;
+  padding-top: 6px;
+  border-top: 1px solid var(--sp-rule);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-pagination] footer {
+  right: 200px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-pagination]::after {
+  content: attr(data-marpit-pagination) ' / ' attr(data-marpit-pagination-total);
+  padding: 0;
+  position: absolute;
+  right: 80px;
+  bottom: 24px;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sp-text-muted);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-pagination]::after {
+  --marpit-root-font-size: 22px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section .sp-deck-chart {
+  margin: 0 0 20px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section .sp-deck-chart--error {
+  border: 1px solid var(--sp-rule);
+  padding: 16px 24px;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--sp-text);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section section.sp-deck-chart--error {
+  --marpit-root-font-size: 22px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section .sp-deck-chart--error figcaption {
+  margin: 0;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.lead {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.lead h1 {
+  font-size: 88px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--sp-rule);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate {
+  padding: 80px 104px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate header, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate footer {
+  left: 104px;
+  right: 104px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate header {
+  top: 44px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate:has(> header) {
+  padding-top: 120px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate footer {
+  bottom: 44px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate[data-marpit-pagination] footer {
+  right: 224px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.plate[data-marpit-pagination]::after {
+  right: 104px;
+  bottom: 44px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched {
+  padding: 80px 104px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched header, div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched footer {
+  left: 104px;
+  right: 104px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched header {
+  top: 44px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched:has(> header) {
+  padding-top: 120px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched footer {
+  bottom: 44px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched[data-marpit-pagination] footer {
+  right: 224px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.hatched[data-marpit-pagination]::after {
+  right: 104px;
+  bottom: 44px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-sp-ground="silverpoint"][data-sp-substrate="cream"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #EDE7DA;
+  --sp-ink: #5A5E65;
+  --sp-ink-secondary: #685C4D;
+  --sp-heighten: #FFFFFF;
+  --sp-rule: #737A82;
+  --sp-grid: #737A82;
+  --sp-text: #3F4348;
+  --sp-text-muted: #5A5E65;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.invert[data-sp-ground="silverpoint"][data-sp-substrate="cream"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #5A5E65;
+  --sp-ink: #FFFFFF;
+  --sp-ink-secondary: #EDE7DA;
+  --sp-heighten: #EDE7DA;
+  --sp-rule: #EDE7DA;
+  --sp-grid: #EDE7DA;
+  --sp-text: #FFFFFF;
+  --sp-text-muted: #EDE7DA;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-sp-ground="silverpoint"][data-sp-substrate="green"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #D8DCD0;
+  --sp-ink: #5A5E65;
+  --sp-ink-secondary: #685C4D;
+  --sp-heighten: #FFFFFF;
+  --sp-rule: #737A82;
+  --sp-grid: #737A82;
+  --sp-text: #3F4348;
+  --sp-text-muted: #5A5E65;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.invert[data-sp-ground="silverpoint"][data-sp-substrate="green"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #5A5E65;
+  --sp-ink: #FFFFFF;
+  --sp-ink-secondary: #D8DCD0;
+  --sp-heighten: #D8DCD0;
+  --sp-rule: #D8DCD0;
+  --sp-grid: #D8DCD0;
+  --sp-text: #FFFFFF;
+  --sp-text-muted: #D8DCD0;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-sp-ground="silverpoint"][data-sp-substrate="blue"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #D2D8DF;
+  --sp-ink: #5A5E65;
+  --sp-ink-secondary: #685C4D;
+  --sp-heighten: #FFFFFF;
+  --sp-rule: #737A82;
+  --sp-grid: #737A82;
+  --sp-text: #3F4348;
+  --sp-text-muted: #5A5E65;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.invert[data-sp-ground="silverpoint"][data-sp-substrate="blue"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #5A5E65;
+  --sp-ink: #FFFFFF;
+  --sp-ink-secondary: #D2D8DF;
+  --sp-heighten: #D2D8DF;
+  --sp-rule: #D2D8DF;
+  --sp-grid: #D2D8DF;
+  --sp-text: #FFFFFF;
+  --sp-text-muted: #D2D8DF;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-sp-ground="silverpoint"][data-sp-substrate="ochre"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #E7DABC;
+  --sp-ink: #5A5E65;
+  --sp-ink-secondary: #685C4D;
+  --sp-heighten: #FFFFFF;
+  --sp-rule: #737A82;
+  --sp-grid: #737A82;
+  --sp-text: #3F4348;
+  --sp-text-muted: #5A5E65;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.invert[data-sp-ground="silverpoint"][data-sp-substrate="ochre"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #5A5E65;
+  --sp-ink: #FFFFFF;
+  --sp-ink-secondary: #E7DABC;
+  --sp-heighten: #E7DABC;
+  --sp-rule: #E7DABC;
+  --sp-grid: #E7DABC;
+  --sp-text: #FFFFFF;
+  --sp-text-muted: #E7DABC;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-sp-ground="cyanotype"][data-sp-substrate="prussian"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #1B3F6B;
+  --sp-ink: #E2EAF2;
+  --sp-ink-secondary: #DCCBA8;
+  --sp-heighten: #0C2240;
+  --sp-rule: #8AA8C7;
+  --sp-grid: #8AA8C7;
+  --sp-text: #F4F6F8;
+  --sp-text-muted: #B8CBDE;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section.invert[data-sp-ground="cyanotype"][data-sp-substrate="prussian"] {
+  --sp-font-display: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --sp-substrate: #E2EAF2;
+  --sp-ink: #0C2240;
+  --sp-ink-secondary: #1B3F6B;
+  --sp-heighten: #1B3F6B;
+  --sp-rule: #1B3F6B;
+  --sp-grid: #1B3F6B;
+  --sp-text: #0C2240;
+  --sp-text-muted: #1B3F6B;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"] {
+  columns: initial !important;
+  display: block !important;
+  padding: 0 !important;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"]::before,
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"]::after,
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="content"]::before,
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="content"]::after {
+  display: none !important;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] {
+  all: initial;
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  overflow: hidden;
+  width: 100%;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container][data-marpit-advanced-background-direction="vertical"] {
+  flex-direction: column;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"][data-marpit-advanced-background-split] > div[data-marpit-advanced-background-container] {
+  width: var(--marpit-advanced-background-split, 50%);
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"][data-marpit-advanced-background-split="right"] > div[data-marpit-advanced-background-container] {
+  margin-left: calc(100% - var(--marpit-advanced-background-split, 50%));
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure {
+  all: initial;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  flex: auto;
+  margin: 0;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure > figcaption {
+	position: absolute;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
+  width: 1px;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="content"],
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="pseudo"] {
+  background: transparent !important;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background="pseudo"],
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg[data-marpit-svg] > foreignObject[data-marpit-advanced-background="pseudo"] {
+  pointer-events: none !important;
+}
+
+div.sp-deck-r-2labaj5 > div.sp-deck-slide > svg > foreignObject > section[data-marpit-advanced-background-split] {
+  width: 100%;
+  height: 100%;
+}
+</style><div class="sp-deck-viewport" part="sp-deck-viewport"><div class="sp-deck-r-2labaj5"><div class="sp-deck-slide" data-sp-slide="1" data-sp-current=""><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-paginate="true" data-footer="Silverpoint Live Decks · Ernesto Crespo" data-class="lead" class="lead" data-marpit-pagination="1" style="--paginate:true;--footer:Silverpoint Live Decks · Ernesto Crespo;--class:lead;" data-marpit-pagination-total="4" role="group" aria-roledescription="slide" aria-label="Slide 1 of 4" data-sp-ground="silverpoint" data-sp-substrate="cream" data-sp-mode="ink">
+<h1>Live Markdown Decks with Silverpoint</h1>
+<p>Interactive Marp presentations with hydrated charts, presenter notes, and keyboard navigation inside Reflex.</p>
+<footer>Silverpoint Live Decks · Ernesto Crespo</footer>
+</section>
+</foreignObject></svg></div><div class="sp-deck-slide" data-sp-slide="2" hidden="" inert=""><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-paginate="true" data-footer="Silverpoint Live Decks · Ernesto Crespo" data-marpit-pagination="2" style="--paginate:true;--footer:Silverpoint Live Decks · Ernesto Crespo;" data-marpit-pagination-total="4" role="group" aria-roledescription="slide" aria-label="Slide 2 of 4" data-sp-ground="silverpoint" data-sp-substrate="cream" data-sp-mode="ink">
+<h2>2026 Engineering Cadence (Live Chart)</h2>
+<figure class="sp-deck-chart" data-sp-slot="s2-c1" part="sp-deck-chart" data-sp-spec="{&quot;chart&quot;:&quot;line-chart&quot;,&quot;data&quot;:[{&quot;month&quot;:&quot;Jan&quot;,&quot;commits&quot;:148},{&quot;month&quot;:&quot;Feb&quot;,&quot;commits&quot;:176},{&quot;month&quot;:&quot;Mar&quot;,&quot;commits&quot;:212},{&quot;month&quot;:&quot;Apr&quot;,&quot;commits&quot;:240},{&quot;month&quot;:&quot;May&quot;,&quot;commits&quot;:265},{&quot;month&quot;:&quot;Jun&quot;,&quot;commits&quot;:254},{&quot;month&quot;:&quot;Jul&quot;,&quot;commits&quot;:298},{&quot;month&quot;:&quot;Aug&quot;,&quot;commits&quot;:271},{&quot;month&quot;:&quot;Sep&quot;,&quot;commits&quot;:286},{&quot;month&quot;:&quot;Oct&quot;,&quot;commits&quot;:324},{&quot;month&quot;:&quot;Nov&quot;,&quot;commits&quot;:294},{&quot;month&quot;:&quot;Dec&quot;,&quot;commits&quot;:48}],&quot;props&quot;:{&quot;xKey&quot;:&quot;month&quot;,&quot;valueKey&quot;:&quot;commits&quot;,&quot;title&quot;:&quot;Hand-written commits across 2026&quot;,&quot;unit&quot;:&quot;commits&quot;},&quot;height&quot;:340}"><div class="sp-root sp-ground-silverpoint" data-substrate="cream" data-chrome="card" data-status="ready" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E" tabindex="0" role="group" aria-label="Hand-written commits across 2026"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 452" width="1120" height="452" class="sp-chart sp-ground-silverpoint" data-substrate="cream" data-mode="ink" role="img" aria-labelledby="r-2labaj5-s2-c1-title r-2labaj5-s2-c1-desc" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><title id="r-2labaj5-s2-c1-title">Hand-written commits across 2026</title><desc id="r-2labaj5-s2-c1-desc">Hand-written commits across 2026. Line chart of 12 month values; commits ranges from 48 to 324.</desc><path d="M0.5 0.5 C321.11 0.43, 642.12 0.42, 1119.5 0.5 M0.5 0.5 C355.01 0.38, 709.36 0.1, 1119.5 0.5 M1119.5 0.5 C1118.99 180.02, 1119.37 360.09, 1119.5 451.5 M1119.5 0.5 C1119.19 94.09, 1119.58 187.95, 1119.5 451.5 M1119.5 451.5 C710.94 450.85, 301.63 451.1, 0.5 451.5 M1119.5 451.5 C755.57 451.98, 391.24 452.17, 0.5 451.5 M0.5 451.5 C1.37 344.14, 1.3 237.6, 0.5 0.5 M0.5 451.5 C0.94 318.22, 0.66 184.97, 0.5 0.5" part="sp-rule" data-role="ornament" data-paint="stroke"></path><path d="M22 337.5 C330.39 338.23, 639.51 338.35, 1098 337.5 M22 337.5 C370.82 336.63, 719.88 336.7, 1098 337.5" part="sp-grid" data-role="ornament" data-paint="stroke"></path><path d="M22 259 C331.21 258.91, 640.05 258.44, 1098 259 M22 259 C379.1 259.69, 736.13 259.75, 1098 259" part="sp-grid" data-role="ornament" data-paint="stroke"></path><path d="M22 180.5 C331.32 181.19, 640.59 181.58, 1098 180.5 M22 180.5 C387.38 180.43, 752.75 180.48, 1098 180.5" part="sp-grid" data-role="ornament" data-paint="stroke"></path><path d="M22 102 C331.42 101.86, 641.12 101.67, 1098 102 M22 102 C395.66 101.16, 769 101.22, 1098 102" part="sp-grid" data-role="ornament" data-paint="stroke"></path><path d="M22 416 C331.53 416.65, 641.66 417.31, 1098 416 M22 416 C403.59 416.72, 785.26 416.77, 1098 416" part="sp-rule" data-role="ornament" data-paint="stroke"></path><path d="M66.83,299.82C96.72,293.02,126.61,286.21,156.5,277.84C186.39,269.47,216.28,257.95,246.17,249.58C276.06,241.21,305.94,234.53,335.83,227.6C365.72,220.67,395.61,207.98,425.5,207.98C455.39,207.98,485.28,216.61,515.17,216.61C545.06,216.61,574.94,182.07,604.83,182.07C634.72,182.07,664.61,203.27,694.5,203.27C724.39,203.27,754.28,198.42,784.17,191.49C814.06,184.56,843.94,161.66,873.83,161.66C903.72,161.66,933.61,169.51,963.5,185.21C993.39,200.91,1023.28,289.62,1053.17,378.32" part="sp-ink" data-role="encoding" data-paint="stroke"></path><path d="M1049.67,378.32A3.5,3.5,0,1,0,1056.67,378.32A3.5,3.5,0,1,0,1049.67,378.32Z" part="sp-heighten" data-role="encoding" data-paint="fill"></path><path d="M1049.67,378.32A3.5,3.5,0,1,0,1056.67,378.32A3.5,3.5,0,1,0,1049.67,378.32Z" part="sp-ink" data-role="encoding" data-paint="stroke"></path><text x="16" y="27" part="sp-text" data-kind="title" text-anchor="start">Hand-written commits across 2026</text><text x="16" y="82" part="sp-axis" data-kind="unit" text-anchor="start">commits</text><text x="22" y="334.5" part="sp-axis" data-kind="tick" text-anchor="start">100</text><text x="22" y="256" part="sp-axis" data-kind="tick" text-anchor="start">200</text><text x="22" y="177.5" part="sp-axis" data-kind="tick" text-anchor="start">300</text><text x="22" y="99" part="sp-axis" data-kind="tick" text-anchor="start">400</text><text x="66.83" y="431" part="sp-axis" data-kind="tick" text-anchor="start">Jan</text><text x="156.5" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Feb</text><text x="246.17" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Mar</text><text x="335.83" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Apr</text><text x="425.5" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">May</text><text x="515.17" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Jun</text><text x="604.83" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Jul</text><text x="694.5" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Aug</text><text x="784.17" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Sep</text><text x="873.83" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Oct</text><text x="963.5" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Nov</text><text x="1053.17" y="431" part="sp-axis" data-kind="tick" text-anchor="middle">Dec</text></svg><div class="sp-live" aria-live="polite"></div><div class="sp-table-box" data-visibility="hidden"><table class="sp-table" id="r-2labaj5-s2-c1-table" data-visibility="hidden"><caption>Hand-written commits across 2026</caption><thead><tr><th scope="col">month</th><th scope="col">commits</th></tr></thead><tbody><tr><th scope="row">Jan</th><td>148</td></tr><tr><th scope="row">Feb</th><td>176</td></tr><tr><th scope="row">Mar</th><td>212</td></tr><tr><th scope="row">Apr</th><td>240</td></tr><tr><th scope="row">May</th><td>265</td></tr><tr><th scope="row">Jun</th><td>254</td></tr><tr><th scope="row">Jul</th><td>298</td></tr><tr><th scope="row">Aug</th><td>271</td></tr><tr><th scope="row">Sep</th><td>286</td></tr><tr><th scope="row">Oct</th><td>324</td></tr><tr><th scope="row">Nov</th><td>294</td></tr><tr><th scope="row">Dec</th><td>48</td></tr></tbody></table></div></div></figure><footer>Silverpoint Live Decks · Ernesto Crespo</footer>
+</section>
+</foreignObject></svg></div><div class="sp-deck-slide" data-sp-slide="3" hidden="" inert=""><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-paginate="true" data-footer="Silverpoint Live Decks · Ernesto Crespo" data-marpit-pagination="3" style="--paginate:true;--footer:Silverpoint Live Decks · Ernesto Crespo;" data-marpit-pagination-total="4" role="group" aria-roledescription="slide" aria-label="Slide 3 of 4" data-sp-ground="silverpoint" data-sp-substrate="cream" data-sp-mode="ink">
+<h2>Why Marp + Silverpoint in Reflex?</h2>
+<ul>
+<li>Plain Markdown decks versioned cleanly in Git (<code>content/presentations/*.md</code>)</li>
+<li>Native keyboard navigation (arrows, <code>o</code> overview, <code>f</code> fullscreen, <code>n</code> speaker notes)</li>
+<li>Fragmented bullet reveals without JavaScript boilerplate</li>
+<li>Live <code>silverpoint</code> chart fences instead of stale screenshots</li>
+</ul>
+<footer>Silverpoint Live Decks · Ernesto Crespo</footer>
+</section>
+</foreignObject></svg></div><div class="sp-deck-slide" data-sp-slide="4" hidden="" inert=""><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-paginate="true" data-footer="Silverpoint Live Decks · Ernesto Crespo" data-marpit-pagination="4" style="--paginate:true;--footer:Silverpoint Live Decks · Ernesto Crespo;" data-marpit-pagination-total="4" role="group" aria-roledescription="slide" aria-label="Slide 4 of 4" data-sp-ground="cyanotype" data-sp-substrate="prussian" data-sp-mode="ink">
+<h2>Published Open-Source Packages (67 Total)</h2>
+<figure class="sp-deck-chart" data-sp-slot="s4-c1" part="sp-deck-chart" data-sp-spec="{&quot;chart&quot;:&quot;donut-chart&quot;,&quot;data&quot;:[{&quot;registry&quot;:&quot;PyPI&quot;,&quot;packages&quot;:50},{&quot;registry&quot;:&quot;npm&quot;,&quot;packages&quot;:13},{&quot;registry&quot;:&quot;GitHub Releases&quot;,&quot;packages&quot;:4}],&quot;props&quot;:{&quot;nameKey&quot;:&quot;registry&quot;,&quot;valueKey&quot;:&quot;packages&quot;,&quot;title&quot;:&quot;Published packages by registry&quot;,&quot;centerLabel&quot;:&quot;packages&quot;},&quot;height&quot;:340}"><div class="sp-root sp-ground-cyanotype" data-substrate="prussian" data-chrome="card" data-status="ready" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E" tabindex="0" role="group" aria-label="Published packages by registry"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" class="sp-chart sp-ground-cyanotype" data-substrate="prussian" data-mode="ink" role="img" aria-labelledby="r-2labaj5-s4-c1-title r-2labaj5-s4-c1-desc" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><title id="r-2labaj5-s4-c1-title">Published packages by registry</title><desc id="r-2labaj5-s4-c1-desc">Published packages by registry. Donut of 3 sectors totalling 67; the largest is PyPI at 75%.</desc><path d="M0.5,0.5H1119.5V399.5H0.5Z" part="sp-rule" data-role="ornament" data-paint="stroke"></path><path d="M186,50A164,164,0,0,1,303.32,328.6A164,164,0,0,1,22.05,217.84L84.35,216.38A101.68,101.68,0,0,0,258.74,285.05A101.68,101.68,0,0,0,186,112.32Z" part="sp-ink" data-role="encoding" data-paint="stroke" data-weight="1"></path><path d="M22.05,217.84A164,164,0,0,1,125.91,61.4L148.75,119.39A101.68,101.68,0,0,0,84.35,216.38Z" part="sp-ink" data-role="encoding" data-paint="stroke" data-weight="2"></path><path d="M125.91,61.4A164,164,0,0,1,186,50L186,112.32A101.68,101.68,0,0,0,148.75,119.39Z" part="sp-ink" data-role="encoding" data-paint="stroke" data-weight="3"></path><path d="M370,196H379V203H370Z" part="sp-ink" data-role="ornament" data-paint="stroke" data-weight="1"></path><path d="M370,210H379V217H370Z" part="sp-ink" data-role="ornament" data-paint="stroke" data-weight="2"></path><path d="M370,224H379V231H370Z" part="sp-ink" data-role="ornament" data-paint="stroke" data-weight="3"></path><text x="16" y="27" part="sp-text" data-kind="title" text-anchor="start">Published packages by registry</text><text x="186" y="216" part="sp-text" data-kind="value" text-anchor="middle">67</text><text x="186" y="230" part="sp-axis" data-kind="tick" text-anchor="middle">packages</text><text x="384" y="203" part="sp-text" data-kind="tick" text-anchor="start">PyPI</text><text x="1104" y="203" part="sp-axis" data-kind="tick" text-anchor="end">75%</text><text x="384" y="217" part="sp-text" data-kind="tick" text-anchor="start">npm</text><text x="1104" y="217" part="sp-axis" data-kind="tick" text-anchor="end">19%</text><text x="384" y="231" part="sp-text" data-kind="tick" text-anchor="start">GitHub Releases</text><text x="1104" y="231" part="sp-axis" data-kind="tick" text-anchor="end">6%</text></svg><div class="sp-live" aria-live="polite"></div><div class="sp-table-box" data-visibility="hidden"><table class="sp-table" id="r-2labaj5-s4-c1-table" data-visibility="hidden"><caption>Published packages by registry</caption><thead><tr><th scope="col">registry</th><th scope="col">packages</th><th scope="col">share</th></tr></thead><tbody><tr><th scope="row">PyPI</th><td>50</td><td>75%</td></tr><tr><th scope="row">npm</th><td>13</td><td>19%</td></tr><tr><th scope="row">GitHub Releases</th><td>4</td><td>6%</td></tr></tbody></table></div></div></figure><footer>Silverpoint Live Decks · Ernesto Crespo</footer>
+</section>
+</foreignObject></svg></div></div></div><div class="sp-deck-controls" part="sp-deck-controls" role="toolbar" aria-label="Deck controls"><button class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" type="button" disabled="" aria-label="Previous slide" data-variant="default" data-sp-action="prev"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="disabled" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">‹</span></button><span class="sp-deck-counter" part="sp-deck-counter">1 / 4</span><button class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" type="button" aria-label="Next slide" data-variant="default" data-sp-action="next"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label">›</span></button><button class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" type="button" aria-label="Overview" data-variant="default" data-sp-action="overview" aria-pressed="false"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label">Overview</span></button><button class="sp-ui sp-button sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" type="button" aria-label="Speaker notes" data-variant="default" data-sp-action="notes" aria-pressed="false"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label">Notes</span></button></div><p class="sp-deck-status" aria-live="polite">Slide 1 of 4</p></div></div></div></div></div></section><div><h2 class="text-2xl font-bold text-[#1F3D36] mb-4">Catalog</h2><div class="mb-6"><div class="flex flex-wrap items-center justify-between gap-3 mb-3"><div class="max-w-full overflow-x-auto no-scrollbar [&amp;_*]:whitespace-nowrap"><fieldset class="sp-ui sp-segmented sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="md" data-frame="0" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><legend class="sp-ui-legend sp-ui-sr">Filter presentations by format</legend><span class="sp-ui-segments"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><label class="sp-ui-item" data-key="all"><input type="radio" class="sp-ui-native" checked="" value="all"/><span class="sp-ui-segment"><span part="sp-tone" data-tone="selected" data-kind="control" aria-hidden="true"></span><span part="sp-heighten" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">All (27)</span></span></label><label class="sp-ui-item" data-key="marp"><input type="radio" class="sp-ui-native" value="marp"/><span class="sp-ui-segment"><span class="sp-ui-label">Marp (13)</span></span></label><label class="sp-ui-item" data-key="pdf"><input type="radio" class="sp-ui-native" value="pdf"/><span class="sp-ui-segment"><span class="sp-ui-label">PDF (12)</span></span></label><label class="sp-ui-item" data-key="video"><input type="radio" class="sp-ui-native" value="video"/><span class="sp-ui-segment"><span class="sp-ui-label">Video (4)</span></span></label></span></fieldset></div><span class="text-sm text-[#3E6A5E] tabular-nums">27<!-- --> <!-- -->presentations shown</span></div><div class="flex flex-wrap items-center gap-1.5"><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">AI Agents</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Architecture</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Automation</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Data Visualization</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Debian</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Docker</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">IoT</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">LangGraph</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Linux</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Marp</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Mobile</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Open Source</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Python</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Reflex</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Silverpoint</button><button class="px-2.5 py-1 text-xs font-medium rounded border bg-[#FBF8EF] text-[#1F3D36] border-[#5C7B71]/50 hover:bg-[#DFF1EC] transition-colors cursor-pointer" type="button">Video</button></div></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="presentations-grid"><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border-2 border-[#2F6F86] bg-[#DFF1EC]/65 shadow-sm transition-all cursor-pointer" data-presentation-slug="silverpoint-live-decks" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-12-06</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Live Markdown Decks with Silverpoint</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Silverpoint Series</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Interactive Marp slide deck running inside Reflex with hydrated Silverpoint charts, keyboard navigation, fragments, and presenter notes.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Silverpoint</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Data Visualization</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Reflex</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="framedown-markdown-to-video" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-12-01</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Video</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">From Markdown to Video using Framedown</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Product Demo · YouTube</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Walkthrough of Framedown: authoring narrated technical videos directly from Markdown with headless rendering and local Kokoro TTS.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">AI Agents</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Video</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="n8n-nodes-silverpoint-demo" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-11-28</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Video</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Silverpoint Charts inside n8n Workflows</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Product Demo</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">End-to-end demonstration of generating publication-quality Silverpoint visualizations directly from automated n8n workflows.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Silverpoint</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Data Visualization</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Automation</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="prismal-ai-estado-proyecto" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-11-03</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">prismal-ai — Project Status &amp; Architecture</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Technical Review</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Status review of the prismal-ai multi-agent engine on LangGraph (core 3.22.1, FastAPI host 0.3.0, SDK, and four front-ends).</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">AI Agents</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">LangGraph</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Architecture</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="prisma-notebooks" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-11-03</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">prisma-notebooks — Technical Presentation</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Technical Presentation</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">84 executable Jupyter notebooks for prismal-ai 3.22.1 organized across 14 learning levels, from RAG and subgraphs to zero-API-key multi-agent patterns.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">AI Agents</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">LangGraph</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="prismal-ai-hoja-ruta-2026-10" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-10-04</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">prismal-ai — Ecosystem Analysis &amp; Roadmap (2026-10)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Ecosystem Roadmap</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Analysis of eight repositories and the October 2026 specification wave: LLM gateways, token budgeting, adaptive routing, and agentic memory.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">AI Agents</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">LangGraph</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Architecture</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="radiografia-repositorios" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-07-31</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Complete Repository X-Ray (Evidence-Driven Skills)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Engineering Talk</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">An agent skills ecosystem to document, diagnose, specify, and rebuild brownfield systems grounded in verifiable repository evidence.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">AI Agents</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Architecture</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="vigia-eew" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-07-17</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">VIGÍA-EEW — Unignorable Real-Time Earthquake Alerts</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Product Presentation</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Cross-platform desktop agent (Linux, Windows, macOS) designed to deliver earthquake early warnings that bypass silent notification modes.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Architecture</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="arquitectura-agentes-ia-langgraph" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2026-05-25</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">AI Agent Architectures with LangGraph (16 Patterns)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Grupo Venemergencia</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Reference guide covering 16 production AI agent architectural patterns built with LangGraph 0.3+, delivered for Grupo Venemergencia.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">AI Agents</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">LangGraph</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Architecture</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="matematicas-aplicadas-python" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2024-05-03</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Applied Mathematics using Python (IMYCA 2024)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">IMYCA 2024</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">61-slide keynote at the 1st IMYCA 2024 Lecture Series showcasing numerical computing, symbolic math, and scientific visualization in Python.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Data Visualization</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="streamlit-intro-tutorial" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2020-10-31</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Video</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Introductory Streamlit Tutorial (Python)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">YouTube Tutorial</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Hands-on video walkthrough building interactive Python data apps with Streamlit widgets, charts, and media components.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Data Visualization</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Video</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="streamlit-magnetic-field" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2020-10-25</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Video</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Magnetic Field Visualization using Streamlit</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">YouTube Demo</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Interactive physics simulation and vector-field visualization built in Python with Streamlit and Matplotlib.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Data Visualization</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Video</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="internet-de-las-cosas" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2016-07-10</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Internet of Things (IoT) Overview</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Community Talk</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Architecture, protocols, hardware platforms, and real-world applications of connected IoT devices.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">IoT</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Architecture</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="django-docker-pytatuy" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2016-02-12</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Using Docker with Django (#PyTatuy2016)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">#PyTatuy2016 · Mérida</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Containerizing Django applications with Docker and Docker Compose, presented at PyTatuy 2016 in Mérida.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Docker</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="python-kivy-merida" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2015-02-01</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Cross-Platform Apps with Python &amp; Kivy</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">#MéridaTechMeetup</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Building touch-enabled desktop and mobile apps in pure Python using the Kivy framework, presented at #MéridaTechMeetup.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Mobile</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="webscraping-python-merida" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2015-01-25</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Data Extraction with Python (Web Scraping)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">#MéridaTechMeetup</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Open data, open government, and practical web scraping pipelines with Python libraries at #MéridaTechMeetup.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="ley-infogobierno" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2014-09-17</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Infogobierno Law: History, Status &amp; Outlook</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">1st Free Knowledge Encounter</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Talk on Venezuela&#x27;s Infogobierno Law and free-software public policy at the 1st Venezuelan Encounter on Free Knowledge, Community &amp; Democracy.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="colaborar-debian-20-anos" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2013-08-16</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Contributing to Debian (20 Years of Debian)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Debian Day 2013 · Venezuela</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Commemorative Debian Day talk covering community structure, packaging, translations, and ways to contribute to Debian.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Debian</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="python-en-android-fudcon" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2012-08-22</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Python on Android (FUDCon Latam 2012)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">FUDCon Latam · Valencia 2012</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Updated 59-slide talk at FUDCon Latam Valencia 2012 demonstrating SL4A and Python scripting on Android devices.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Mobile</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="zeromq-python-fudcon" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2012-08-22</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Message Queuing Systems with ZeroMQ &amp; Python</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">FUDCon Latam · Valencia 2012</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Distributed messaging patterns (Request/Reply, Pub/Sub, Push/Pull) with ZeroMQ and PyZMQ at FUDCon Latam Valencia 2012.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Architecture</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="empaquetado-debian-canaima" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2012-05-09</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Packaging for Debian &amp; Canaima (v3.0)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">VI Cayapa Canaima · Barinas</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Comprehensive 116-slide workshop manual covering Debian Policy, debhelper, quilt patches, and package maintenance for Debian and Canaima GNU/Linux.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Debian</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="gestion-configuracion-canaima" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2012-05-08</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Distributed Configuration Management for Canaima</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">VI Cayapa Canaima · Barinas</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Tracking and auditing Linux `/etc` configuration changes with etckeeper and Mercurial at VI Cayapa Canaima Barinas 2012.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Debian</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="como-colaborar-debian-2011" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2011-08-26</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">How to Contribute to Debian (2011 Edition)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Debian Venezuela · 2011</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Debian Venezuela talk explaining the Debian Social Contract, DFSG, package adoption workflow, and community teams.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Debian</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="etckeeper-mercurial" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2011-08-26</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Managing /etc Configuration with etckeeper &amp; Mercurial</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Debian Venezuela · 2011</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Practical Linux sysadmin guide to versioning `/etc` automatically across apt upgrades using etckeeper and Mercurial.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Debian</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="python-en-android-flisol" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2011-04-04</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">Marp</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Python on Android (FLISOL 2011 Barquisimeto)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">FLISOL 2011 · Barquisimeto</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Introduction to running Python scripts and building mobile utilities on Android via SL4A at FLISOL 2011 Barquisimeto.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Python</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Mobile</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Marp</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="empaquetar-mercurial-debian" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2010-08-24</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">Debian Packaging with Mercurial (Debian Day 2010)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">Debian Day 2010 · Barquisimeto</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Using `mercurial-buildpackage` and DVCS workflows to build and maintain Debian packages, presented at Día Debian Barquisimeto.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Debian</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span></div></button></article><article class="h-full"><button class="flex flex-col items-start w-full h-full p-4 rounded-lg border border-[#5C7B71]/45 bg-[#FBF8EF] hover:border-[#2F6F86] hover:bg-[#DFF1EC]/35 transition-all cursor-pointer" data-presentation-slug="como-colaborar-debian-minidebconf" type="button"><div class="flex items-center justify-between gap-2 w-full mb-2"><span class="text-xs font-semibold text-[#2F6F86] tabular-nums">2006-10-26</span><div class="flex flex-wrap gap-1.5"><span class="sp-ui sp-tag sp-ground-silverpoint" data-ground="silverpoint" data-substrate="cream" data-mode="ink" data-size="sm" data-frame="0" data-tone="1" style="--sp-substrate:#FBF8EF;--sp-ink:#2C6355;--sp-ink-secondary:#2F6F86;--sp-heighten:#FFFFFF;--sp-rule:#5C7B71;--sp-grid:#5C7B71;--sp-text:#1F3D36;--sp-text-muted:#3E6A5E"><span part="sp-frame" data-kind="control" aria-hidden="true"></span><span part="sp-tone" data-tone="1" data-kind="control" aria-hidden="true"></span><span class="sp-ui-label sp-ui-plate">PDF</span></span></div></div><h3 class="text-lg font-bold text-[#1F3D36] text-left leading-snug mb-1.5">How to Contribute to Debian (MiniDebConf Venezuela 2006)</h3><p class="text-xs font-medium text-[#2F6F86] text-left mb-2">MiniDebConf Venezuela · 2006</p><p class="text-sm text-[#3E6A5E] text-left line-clamp-3 mb-3 flex-1">Early community talk at MiniDebConf Venezuela introducing Debian&#x27;s Social Contract, organizational structure, and packaging tools.</p><div class="flex flex-wrap gap-1 mt-auto w-full"><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Debian</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Linux</span><span class="text-[11px] px-1.5 py-0.5 rounded bg-[#DFF1EC]/80 text-[#1F3D36] border border-[#5C7B71]/25">Open Source</span></div></button></article></div></div></section></div></main><footer class="mt-auto w-full bg-[#DFF1EC] border-t border-[#5C7B71]/60"><div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 px-4 md:px-8 lg:px-16 py-3"><div class="flex flex-wrap items-center gap-x-4 gap-y-1"><span class="font-semibold text-[#1F3D36]">Ernesto Crespo</span><a aria-label="Send an e-mail to ecrespo@gmail.com" class="flex items-center gap-1.5 text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" href="mailto:ecrespo@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg><span>ecrespo@gmail.com</span></a></div><p class="text-sm text-gray-700"><span>Built with </span><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://www.python.org" target="_blank">Python</a><span aria-hidden="true"> · </span><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://reflex.dev" target="_blank">Reflex</a><span aria-hidden="true"> · </span><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://pypi.org/project/reflex-silverpoint-react/" target="_blank">reflex-silverpoint-react</a><span aria-hidden="true"> · </span><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://tailwindcss.com" target="_blank">Tailwind CSS</a><span aria-hidden="true"> · </span><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://docs.astral.sh/uv/" target="_blank">uv</a><span> · hosted on </span><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://vercel.com" target="_blank">Vercel</a><span aria-hidden="true"> · </span><a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://railway.com" target="_blank">Railway</a></p><nav aria-label="Social networks" class="flex items-center gap-4"><a aria-label="Medium (opens in a new tab)" class="text-[#2F6F86] hover:text-[#1F3D36] transition-colors" rel="noopener noreferrer" title="Medium" href="https://seraph13.medium.com/" target="_blank"><style data-emotion="css kqzqgg">.css-kqzqgg{fill:currentColor;}</style><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18" class="css-kqzqgg"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"></path></svg></a><a aria-label="LinkedIn (opens in a new tab)" class="text-[#2F6F86] hover:text-[#1F3D36] transition-colors" rel="noopener noreferrer" title="LinkedIn" href="https://www.linkedin.com/in/ernestocrespo/" target="_blank"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18" class="css-kqzqgg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a><a aria-label="Twitter (opens in a new tab)" class="text-[#2F6F86] hover:text-[#1F3D36] transition-colors" rel="noopener noreferrer" title="Twitter" href="https://twitter.com/_seraph1" target="_blank"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18" class="css-kqzqgg"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg></a><a aria-label="GitHub (opens in a new tab)" class="text-[#2F6F86] hover:text-[#1F3D36] transition-colors" rel="noopener noreferrer" title="GitHub" href="https://github.com/ecrespo" target="_blank"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18" class="css-kqzqgg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a><a aria-label="GitLab (opens in a new tab)" class="text-[#2F6F86] hover:text-[#1F3D36] transition-colors" rel="noopener noreferrer" title="GitLab" href="https://gitlab.com/ecrespo" target="_blank"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18" class="css-kqzqgg"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"></path></svg></a><a aria-label="Blog (opens in a new tab)" class="text-[#2F6F86] hover:text-[#1F3D36] transition-colors" rel="noopener noreferrer" title="Blog" href="https://www.seraph.to/blog" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rss" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></nav></div><div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-gray-600 px-4 md:px-8 lg:px-16 py-2 border-t border-[#5C7B71]/40"><span>© 2026 Ernesto Crespo. All rights reserved.</span><span>Source code under the <a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://github.com/ecrespo/reflex_resume/blob/main/LICENSE" target="_blank">Apache 2.0 License</a> · <a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" href="https://github.com/ecrespo/reflex_resume" target="_blank">View the source</a> · <a class="text-[#2F6F86] hover:text-[#1F3D36] hover:underline underline-offset-4" rel="noopener noreferrer" title="Release notes on GitHub" href="https://github.com/ecrespo/reflex_resume/releases/tag/v1.2.0" target="_blank">Version 1.2.0</a></span></div></footer></div></div><style data-emotion="css 1qwptgo">.css-1qwptgo{position:fixed;bottom:1rem;right:1rem;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;gap:0.375rem;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;width:auto;border-radius:0.5rem;color:#E5E7EB;border:1px solid #27282B;background-color:#151618;padding:0.375rem;-webkit-transition:background-color 0.2s ease-in-out;transition:background-color 0.2s ease-in-out;box-shadow:0 1px 2px 0 rgba(0, 0, 0, 0.05);z-index:9998;cursor:pointer;align:center;text-align:center;}</style><a aria-label="Built with Reflex" href="https://reflex.dev" target="_blank" class="css-1qwptgo"><style data-emotion="css 1wzg22f">.css-1wzg22f{fill:white;view-box:0 0 16 16;}</style><svg height="16" width="16" xmlns="http://www.w3.org/2000/svg" class="css-1wzg22f"><style data-emotion="css bnqfad">.css-bnqfad{fill:#6E56CF;}</style><rect height="16" rx="2" width="16" class="css-bnqfad"></rect><style data-emotion="css j4aqsr">.css-j4aqsr{fill:white;}</style><path d="M10 9V13H12V9H10Z" class="css-j4aqsr"></path><path d="M4 3V13H6V9H10V7H6V5H10V7H12V3H4Z" class="css-j4aqsr"></path></svg><style data-emotion="css 1v8fzbk">@media screen and (min-width: 0){.css-1v8fzbk{display:none;}}@media screen and (min-width: 30em){.css-1v8fzbk{display:none;}}@media screen and (min-width: 48em){.css-1v8fzbk{display:none;}}@media screen and (min-width: 62em){.css-1v8fzbk{display:block;}}</style><div class="css-1v8fzbk"><style data-emotion="css vq6poo">.css-vq6poo{color:var(--slate-1);font-weight:600;font-family:'Instrument Sans',sans-serif;--default-font-family:'Instrument Sans',sans-serif;font-size:0.875rem;line-height:1rem;letter-spacing:-0.00656rem;}</style><span class="css-vq6poo">Built with Reflex</span></div></a></div><script>((storageKey, restoreKey) => {
+		if (!window.history.state || !window.history.state.key) {
+			let key = Math.random().toString(32).slice(2);
+			window.history.replaceState({ key }, "");
+		}
+		try {
+			let storedY = JSON.parse(sessionStorage.getItem(storageKey) || "{}")[restoreKey || window.history.state.key];
+			if (typeof storedY === "number") window.scrollTo(0, storedY);
+		} catch (error) {
+			console.error(error);
+			sessionStorage.removeItem(storageKey);
+		}
+	})("react-router-scroll-positions", null)</script><script>window.__reactRouterContext = {"basename":"/","future":{"unstable_enableNodeReadableStream":false,"unstable_optimizeDeps":true},"routeDiscovery":{"mode":"initial"},"ssr":false,"isSpaMode":false};window.__reactRouterContext.stream = new ReadableStream({start(controller){window.__reactRouterContext.streamController = controller;}}).pipeThrough(new TextEncoderStream());</script><script type="module" async="">import "/assets/manifest-a97567bf.js";
+import * as route0 from "/assets/root-DcNv2FiC.js";
+import * as route1 from "/assets/_presentations_._index-DcaoeNpW.js";
+  
+  window.__reactRouterRouteModules = {"root":route0,"routes/[presentations]._index":route1};
+
+import("/assets/entry.client-Ca-iOBPd.js");</script><!--$?--><template id="B:0"></template><!--/$--><script id="_R_">requestAnimationFrame(function(){$RT=performance.now()});</script><div hidden id="S:0"><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{},\"actionData\",\"errors\"]\n");</script><!--$?--><template id="B:1"></template><!--/$--></div><script>$RB=[];$RV=function(a){$RT=performance.now();for(var b=0;b<a.length;b+=2){var c=a[b],e=a[b+1];null!==e.parentNode&&e.parentNode.removeChild(e);var f=c.parentNode;if(f){var g=c.previousSibling,h=0;do{if(c&&8===c.nodeType){var d=c.data;if("/$"===d||"/&"===d)if(0===h)break;else h--;else"$"!==d&&"$?"!==d&&"$~"!==d&&"$!"!==d&&"&"!==d||h++}d=c.nextSibling;f.removeChild(c);c=d}while(c);for(;e.firstChild;)f.insertBefore(e.firstChild,c);g.data="$";g._reactRetry&&requestAnimationFrame(g._reactRetry)}}a.length=0};
+$RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))?(a.previousSibling.data="$~",$RB.push(a,b),2===$RB.length&&("number"!==typeof $RT?requestAnimationFrame($RV.bind(null,$RB)):(a=performance.now(),setTimeout($RV.bind(null,$RB),2300>a&&2E3<a?2300-a:$RT+300-a)))):b.parentNode.removeChild(b)};$RC("B:0","S:0")</script><div hidden id="S:1"><script>window.__reactRouterContext.streamController.close();</script></div><script>$RC("B:1","S:1")</script></body></html>
