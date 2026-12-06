@@ -208,12 +208,12 @@ Automated inspection of `https://www.linkedin.com/in/ernestocrespo/` confirmed t
 ## 10. SDD Task Checklist
 
 ### Phase 1 — Core Builder, Typst Engine & Static PDFs
-- [ ] `1.1` Add `typst` dependency (`uv add typst`) and verify `uv lock --check` & `pip-audit`. _Requirements: R2.2, R5.1_
-- [ ] `1.2` Create `web/cv_profiles.py` with the 6 role configurations (EN/ES labels, summaries, skill priorities, project/package filters). _Requirements: R1.1_
-- [ ] `1.3` Create `web/cv_builder.py` (`CVDocument`, `build_cv()`, `render_cv_pdf()` with `@lru_cache`, section filtering, strict validation). _Requirements: R1.1, R1.2, R1.3, R2.2, R2.3_
-- [ ] `1.4` Create `web/cv_templates/engineering_ats.typ` implementing the `engineeringresumes` single-column ATS layout with subtle *verdigris* accents and 1–2 page fit. _Requirements: R2.2_
-- [ ] `1.5` Create `utils/build_cvs.py` and generate all 12 static PDFs (`assets/cv/*.pdf`) + refreshed `assets/Resume_Ernesto_Crespo_software.pdf`. _Requirements: R2.1, R2.2_
-- [ ] `1.6` Create `tests/test_cv_builder.py`, inspect rendered PDFs visually, verify `pytest`/`ruff`/`bandit`, and commit Phase 1. _Requirements: R1.1–R2.3, R5.1_
+- [x] `1.1` Add `typst` dependency (`uv add typst`) and verify `uv lock --check` & `pip-audit`. _Requirements: R2.2, R5.1_
+- [x] `1.2` Create `web/cv_profiles.py` with the 6 role configurations (EN/ES labels, summaries, skill priorities, project/package filters). _Requirements: R1.1_
+- [x] `1.3` Create `web/cv_builder.py` (`CVDocument`, `build_cv()`, `render_cv_pdf()` with `@lru_cache`, section filtering, strict validation). _Requirements: R1.1, R1.2, R1.3, R2.2, R2.3_
+- [x] `1.4` Create `web/cv_templates/engineering_ats.typ` implementing the `engineeringresumes` single-column ATS layout with subtle *verdigris* accents and 1–2 page fit. _Requirements: R2.2_
+- [x] `1.5` Create `utils/build_cvs.py` and generate all 12 static PDFs (`assets/cv/*.pdf`) + refreshed `assets/Resume_Ernesto_Crespo_software.pdf`. _Requirements: R2.1, R2.2_
+- [x] `1.6` Create `tests/test_cv_builder.py`, inspect rendered PDFs visually, verify `pytest`/`ruff`/`bandit`, and commit Phase 1. _Requirements: R1.1–R2.3, R5.1_
 
 ### Phase 2 — Bilingual Web UI (`/cv`, `/resume`, `sidebar.py`) & Build Integration
 - [ ] `2.1` Create `web/states/cv_state.py` with role selection, section toggles, and static defaults. _Requirements: R3.1, R3.3_

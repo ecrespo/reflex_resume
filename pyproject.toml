@@ -11,6 +11,7 @@ dependencies = [
     "reflex-google-analytics-reactjs>=0.1.0",
     "httpx>=0.28.1",
     "reflex-vercel-analytics>=0.1.0",
+    "typst>=0.15.2",
 ]
 
 [dependency-groups]
