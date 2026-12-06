@@ -17,6 +17,7 @@ dependencies = [
 dev = [
     "bandit>=1.9.4",
     "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
     "ruff>=0.16.7",
 ]
 
@@ -30,4 +31,8 @@ select = ["E", "F", "W", "I", "UP", "B", "BLE", "SIM"]
 ignore = ["E501"]
 
 [tool.bandit]
-exclude_dirs = [".venv", ".web", "public", "node_modules"]
+exclude_dirs = [".venv", ".web", "public", "node_modules", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

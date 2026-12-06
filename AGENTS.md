@@ -55,224 +55,83 @@ Then proceed with the user's request.
 When you need to compile, run, reload, or debug a Reflex application, follow the **reflex-process-management** skill for the correct sequence and error investigation steps.
 <!-- reflex managed end -->
 
-# AGENTS.md - Developer Portfolio Project
+# AGENTS.md — `reflex-resume` (`seraph.to`)
 
 ## Project Overview
 
-This is a developer portfolio web application built with **Reflex**, a modern Python framework for building full-stack web applications. The project showcases a personal portfolio with sections for introduction, featured projects, and contact information.
+Personal resume site, technical portfolio, interactive GitHub EDA dashboard, and bilingual blog (English & Spanish) for **seraph.to**, built with **Reflex** (Python 3.13 + React/Vite + FastAPI) and **Silverpoint** (`reflex-silverpoint-react`).
+
+For the full architectural reference, data pipelines, and blog/timeline maintenance details, see `CLAUDE.md`.
 
 ## Technology Stack
 
-- **Framework**: Reflex v0.8.21+
-- **Language**: Python 3.13+
-- **Package Manager**: `uv` (fast Python package installer and resolver)
-- **Build Tool**: Reflex CLI
-- **Styling**: Tailwind CSS v4 (via Reflex plugin)
+- **Framework**: Reflex `>=0.10.0` (`app_name="web"` in `rxconfig.py`)
+- **UI & Charts**: `reflex-silverpoint-react>=0.10.0` + Tailwind CSS v4 (`TailwindV4Plugin`)
+- **Language**: Python 3.13+ (`.python-version`)
+- **Package Manager**: `uv` (`uv.lock` is the single lockfile)
+- **Analytics**: Google Analytics 4 (`reflex-google-analytics-reactjs`) & Vercel Web Analytics (`reflex-vercel-analytics`)
+- **Quality & Testing**: `pytest`, `ruff`, `bandit`, `pip-audit`, `gitleaks`, `hadolint`
 
 ## Project Structure
 
 ```
-reflex-hello/
-├── web/                    # Main application package
-│   ├── __init__.py
-│   └── web.py             # Main application code (pages, components, state)
-├── assets/                # Static assets (images, fonts, etc.)
-├── .web/                  # Generated frontend code (auto-generated)
-├── .states/               # State persistence (auto-generated)
-├── pyproject.toml         # Project dependencies and metadata
-├── uv.lock               # Locked dependencies
-├── rxconfig.py           # Reflex configuration
-├── .python-version       # Python version specification (3.13)
-└── README.md
+reflex_resume/
+├── web/                        # Main Reflex application package
+│   ├── web.py                  # App entry point, global styles, EN/ES route registration
+│   ├── i18n.py                 # Bilingual helpers (English at /, Spanish under /es)
+│   ├── blog/                   # Static blog loader, pages, terms, Atom feeds
+│   ├── components/             # Layout, navbar, sidebar, footer, resume/portfolio/dashboard UI
+│   ├── states/                 # Reflex State classes (resume, certifications, blog, dev_dashboard)
+│   ├── data/                   # Pre-aggregated JSON (dev_dashboard.json, packages.json)
+│   └── *_data.py               # Structured data modules (home, resume, timeline, packages, repos)
+├── content/
+│   ├── posts/                  # Spanish blog posts (source)
+│   ├── posts_en/               # English translations (same filenames)
+│   └── images/                 # Source blog images (mirrored to assets/blog/images/)
+├── assets/                     # Static assets (timeline.json, certificates/, blog/images/, feed.xml)
+├── utils/                      # Maintenance & EDA scripts (github_eda, fetch_*, validate_links, check_translations)
+├── tests/                      # Automated pytest suite
+├── public/                     # Auto-generated static export served by Vercel (do not hand-edit)
+├── .github/workflows/          # CI (lint, test, security, compile, docker) & Static Build
+├── pyproject.toml              # Project metadata, dependencies, ruff/bandit/pytest config
+├── uv.lock                     # Locked dependencies
+├── rxconfig.py                 # Reflex configuration & VitePrebundlePlugin
+└── Dockerfile                  # Multi-stage backend image for Railway (api.seraph.to)
 ```
-
-## Environment Setup
-
-### Prerequisites
-
-- Python 3.13 or higher
-- `uv` package manager installed
-
-### Installation
-
-1. **Clone the repository** (if not already):
-   ```bash
-   cd /home/ernesto/proyectos/reflex-hello
-   ```
-
-2. **Install dependencies with uv**:
-   ```bash
-   uv sync
-   ```
-   This will create a virtual environment and install all dependencies from `uv.lock`.
-
-3. **Activate the virtual environment** (optional, uv handles this automatically):
-   ```bash
-   source .venv/bin/activate
-   ```
 
 ## Common Commands
 
-### Development
-
 ```bash
-# Run the development server
-uv run reflex run
+# Environment
+uv sync                                           # install dependencies from uv.lock
+uv run reflex init                                # initialize .web/ on first run
 
-# Run with auto-reload (hot reload)
-uv run reflex run --reload
+# Development
+API_URL=http://localhost:8000 uv run reflex run   # local frontend + local backend (recommended for state changes)
+uv run reflex run                                 # local frontend wired to production API_URL (https://api.seraph.to)
+
+# Tests & CI checks
+uv run pytest                                     # run unit and data-integrity tests
+uv run ruff check . && uv run ruff format --check .
+uv run bandit -c pyproject.toml -r .
+uv run reflex compile
+
+# Static build & data pipelines
+bash build_local.sh                               # local static export into public/
+uv run python web/blog/rss.py                     # regenerate assets/feed.xml and assets/es/feed.xml
+uv run python utils/validate_links.py --check     # validate internal blog links
+uv run python utils/check_translations.py         # validate EN/ES blog translations
+uv run python utils/fetch_certificates.py         # download missing certificate thumbnails
+uv run python utils/fetch_packages.py             # refresh web/data/packages.json
 ```
 
-The app will be available at `http://localhost:3000`.
+## Development Conventions
 
-### Dependency Management
-
-```bash
-# Add a new dependency
-uv add <package-name>
-
-# Add a dev dependency
-uv add --dev <package-name>
-
-# Update dependencies
-uv sync
-
-# Remove a dependency
-uv remove <package-name>
-```
-
-### Build & Deploy
-
-```bash
-# Export the app for production
-uv run reflex export
-
-# Run production build
-uv run reflex run --env prod
-```
-
-## Development Workflow
-
-### Making Changes
-
-1. **Edit components** in `web/web.py`
-2. **Save the file** - Reflex will auto-reload in development mode
-3. **View changes** at `http://localhost:3000`
-
-### Adding New Pages
-
-```python
-# In web/web.py
-def new_page() -> rx.Component:
-    return rx.container(
-        rx.heading("New Page"),
-        # Your components here
-    )
-
-
-# Register the page
-app.add_page(new_page, route="/new-page")
-```
-
-### State Management
-
-The `State` class in `web/web.py` manages application state:
-
-```python
-class State(rx.State):
-    """The app state."""
-
-    # Add your state variables here
-    # Example:
-    # counter: int = 0
-    #
-    # def increment(self):
-    #     self.counter += 1
-```
-
-## Best Practices
-
-### 1. **Use uv for all package operations**
-   - Always use `uv run` to execute commands to ensure correct environment
-   - Use `uv add` instead of `pip install` to maintain `uv.lock`
-
-### 2. **Keep components modular**
-   - Break down UI into small, reusable functions
-   - Each component function should return `rx.Component`
-   - Follow the pattern: `def component_name() -> rx.Component:`
-
-### 3. **State management**
-   - Keep state variables at the class level
-   - Use methods for state mutations
-   - Avoid complex logic in component functions
-
-### 4. **Styling with Reflex**
-   - Use Reflex's built-in styling props (spacing, padding, color_scheme, etc.)
-   - Leverage the Tailwind v4 plugin for custom styles when needed
-   - Use `rx.card`, `rx.vstack`, `rx.hstack` for layouts
-
-### 5. **File organization**
-   - Keep all application code in the `web/` package
-   - Use `assets/` for static files
-   - Don't modify `.web/` or `.states/` manually (auto-generated)
-
-### 6. **Version control**
-   - Commit `uv.lock` to ensure reproducible builds
-   - Don't commit `.venv/`, `.web/`, `.states/`, or `__pycache__/`
-
-## Configuration
-
-### Reflex Configuration (`rxconfig.py`)
-
-```python
-import reflex as rx
-
-config = rx.Config(
-    app_name="web",
-    plugins=[
-        rx.plugins.SitemapPlugin(),
-        rx.plugins.TailwindV4Plugin(),
-    ],
-)
-```
-
-### Python Version (`.python-version`)
-
-The project uses Python 3.13 as specified in `.python-version`. `uv` will automatically use this version.
-
-## Troubleshooting
-
-### Common Issues
-
-1. **"Module not found" errors**
-   - Run `uv sync` to ensure all dependencies are installed
-
-2. **Port already in use**
-   - Kill the existing process: `lsof -ti:3000 | xargs kill -9`
-   - Or use a different port: `uv run reflex run --port 8000`
-
-3. **Changes not reflecting**
-   - Ensure you're running with `--reload` flag
-   - Clear browser cache (Ctrl+Shift+R)
-   - Check terminal for error messages
-
-4. **Virtual environment issues**
-   - Delete `.venv/` and run `uv sync` again
-
-## Resources
-
-- [Reflex Documentation](https://reflex.dev/docs)
-- [Reflex Component Library](https://reflex.dev/docs/library)
-- [uv Documentation](https://github.com/astral-sh/uv)
-- [Python 3.13 Release Notes](https://docs.python.org/3.13/whatsnew/3.13.html)
-
-## Agent-Specific Notes
-
-When working with this codebase as an AI agent:
-
-1. **Always use `uv run` prefix** for Python commands to ensure correct environment
-2. **Main application logic** is in `web/web.py` - this is where you'll make most changes
-3. **Testing changes**: Run `uv run reflex run` and check `http://localhost:3000`
-4. **Dependencies**: Use `uv add <package>` to add new dependencies
-5. **Reflex uses reactive state** - changes to `State` variables automatically update the UI
-6. **Component pattern**: Functions that return `rx.Component` are UI components
+1. **Always use `uv run`** for Python commands and `uv add` / `uv remove` so `uv.lock` stays in sync (`CI` runs `uv lock --check`).
+2. **Work on `develop`**: `main` is the protected deployment branch; merges to `main` trigger the static export (`public/`) for Vercel and the Railway Docker backend build.
+3. **Keep bilingual parity**: every page in `_PAGES` (`web/web.py`) is compiled in both English (`/…`) and Spanish (`/es/…`). New blog posts require both `content/posts/` and `content/posts_en/` plus regenerated Atom feeds.
+4. **Single sources of truth**:
+   - Certifications: `assets/timeline.json` (see `timeline.md`).
+   - Site version: `[project] version` in `pyproject.toml` (read at compile time by `web/components/footer.py`).
+   - Pre-aggregated datasets: `web/data/dev_dashboard.json` and `web/data/packages.json` (never call external APIs at render time).
+5. **Do not edit generated directories**: `.web/`, `.states/`, and `public/`.
