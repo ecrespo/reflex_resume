@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-28",
+ "as_of": "2026-12-05",
  "packages": [
   {
    "name": "collective.silverpoint",
@@ -11,6 +11,30 @@
    "releases": 1,
    "url": "https://pypi.org/project/collective.silverpoint/",
    "repository": "https://github.com/ecrespo/collective.silverpoint",
+   "homepage": null
+  },
+  {
+   "name": "framedown",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "summary": "Write Markdown, render video.",
+   "released": "2026-12-05",
+   "first_released": "2026-11-29",
+   "releases": 2,
+   "url": "https://pypi.org/project/framedown/",
+   "repository": "https://github.com/ecrespo/framedown",
+   "homepage": null
+  },
+  {
+   "name": "framedown-kokoro",
+   "registry": "pypi",
+   "version": "0.1.1",
+   "summary": "Kokoro text-to-speech engine for framedown.",
+   "released": "2026-12-05",
+   "first_released": "2026-11-29",
+   "releases": 2,
+   "url": "https://pypi.org/project/framedown-kokoro/",
+   "repository": "https://github.com/ecrespo/framedown",
    "homepage": null
   },
   {

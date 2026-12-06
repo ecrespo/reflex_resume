@@ -62,12 +62,15 @@ def test_packages_data_integrity_and_spanish_summaries():
     assert packages_data.family({"name": "reflex-silverpoint-react"}) == "reflex"
     assert packages_data.family({"name": "prismal-ai"}) == "prismal"
     assert packages_data.family({"name": "vigia-eew"}) == "apps"
+    assert packages_data.family({"name": "framedown"}) == "apps"
+    assert packages_data.family({"name": "framedown-kokoro"}) == "apps"
 
     for pkg in packages_data.PACKAGES:
         pkg_key = packages_data.key(pkg)
         assert pkg_key in packages_data.SUMMARIES_ES, f"Missing Spanish summary for {pkg_key}"
         assert packages_data.summary(pkg, "en")
         assert packages_data.summary(pkg, "es")
+        assert pkg.get("repository"), f"Missing repository URL for {pkg_key}"
         if pkg["registry"] == "github" and "kind" in pkg:
             assert pkg["kind"] in packages_data.KINDS_ES
 

@@ -6,6 +6,19 @@ Versioning](https://semver.org): **major** for a redesign or a change in the sit
 **minor** for a new page, section or feature, **patch** for fixes, data refreshes and new blog
 posts.
 
+## 1.0.2 — 2026-12-05
+
+- Dev Dashboard Stats: refreshed GitHub EDA as of 2026-12-05 (4,365 hand-written commits across 163
+  repositories of `ecrespo` and `prismal-ai`, 2,816 in 2026), with `framedown` entering the top-5
+  impact ranking and updated profile opportunity notes (EN/ES).
+- Portfolio: refreshed published packages (67 total: 50 PyPI, 13 npm, 4 GitHub releases) adding
+  `framedown` and `framedown-kokoro` (v0.1.1) with GitHub links and Spanish summaries; added
+  `ecrespo/framedown` (250 commits) and refreshed commit figures for `umbral` (452),
+  `reflex_resume` (79) and `silverpoint_web` (26).
+- Home: updated profile summary and figures (4,365 commits, 50 PyPI packages), added the
+  `Framedown` project card, refreshed `Umbral` and `Silverpoint` stats, and extended monthly
+  project activity through December 2026.
+
 ## 1.0.1 — 2026-11-29
 
 - Blog: new post "framedown 0.1.0" (Spanish and English), announcing the Markdown-to-video

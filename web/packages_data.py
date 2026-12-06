@@ -43,7 +43,15 @@ FAMILIES = {
     "reflex": {"en": "Reflex component", "es": "Componente de Reflex"},
 }
 
-_APPS = {"vigia-eew", "skills", "reflex-agentkit", "reflex-mcphost", "reflex-chatbot"}
+_APPS = {
+    "framedown",
+    "framedown-kokoro",
+    "vigia-eew",
+    "skills",
+    "reflex-agentkit",
+    "reflex-mcphost",
+    "reflex-chatbot",
+}
 
 
 def family(package: dict) -> str:
@@ -78,6 +86,11 @@ SUMMARIES_ES = {
         "Gráficos de silverpoint como contenido de Plone: un tipo Chart con una vista para "
         "Classic UI."
     ),
+    "pypi:framedown": (
+        "Escribe Markdown, renderiza video: escenas estilo Marp a MP4/WebM/GIF con animación, "
+        "narración TTS, subtítulos multilingües y servidor MCP."
+    ),
+    "pypi:framedown-kokoro": "Motor de síntesis de voz Kokoro TTS para framedown.",
     "pypi:prismal-ai": (
         "Framework de orquestación multiagente inspirado en un prisma, construido sobre "
         "LangGraph: la seguridad primero, agnóstico del proveedor y componible."

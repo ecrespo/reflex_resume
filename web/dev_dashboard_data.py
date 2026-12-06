@@ -3,10 +3,10 @@
 An EDA of the GitHub account `ecrespo` and the `prismal-ai` organisation, as of
 `DATA_AS_OF`. Every public repository was cloned with
 `git clone --bare --filter=blob:none` and its history read across every branch and
-tag: 4,921 unique commits authored by the account owner (fourteen e-mail
-identities since 2006, merge commits excluded), minus 931 automated publishing
-commits (Pelican builds, CNAME rewrites, "Update static build") — 3,990
-hand-written commits in 162 repositories. Times are the author's local time as git recorded it.
+tag: 5,300 unique commits authored by the account owner (fourteen e-mail
+identities since 2006, merge commits excluded), minus 935 automated publishing
+commits (Pelican builds, CNAME rewrites, "Update static build") — 4,365
+hand-written commits in 163 repositories. Times are the author's local time as git recorded it.
 
 The figures are pre-aggregated into one *slice* per combination of period and
 engineering profile, so a filter change is a lookup, never a recomputation and
@@ -308,9 +308,9 @@ TECH_SERIES_ES = {"Data (CSV)": "Datos (CSV)", "Go templates": "Plantillas de Go
 # The opportunity of each profile, in Spanish (English in `utils/github_eda/build.py`).
 OPPORTUNITY_ES = {
     "AI Engineer": (
-        "El mayor impulso y poca exposición para su tamaño: etiquetar versiones de Umbral, "
-        "publicar reflex-agentlens y convertir los laboratorios de LangChain/LangGraph en "
-        "artículos públicos."
+        "El mayor impulso y poca exposición para su tamaño: promover Umbral v0.1.0 de RC a "
+        "estable, publicar reflex-agentlens y difundir framedown junto con los laboratorios de "
+        "LangChain/LangGraph."
     ),
     "Full-stack Engineer": (
         "La cara pública: 37 componentes de Reflex en PyPI y los 13 paquetes de npm de "
@@ -331,12 +331,14 @@ OPPORTUNITY_ES = {
         "público lo haría visible otra vez."
     ),
     "Systems & Linux": (
-        "Umbral (Go) y vigia-eew (alertas de escritorio multiplataforma) retomaron esta línea de "
-        "trabajo. Versiones etiquetadas de Umbral la harían visible."
+        "Umbral (Go, con candidatos a versión v0.1.0) y vigia-eew (alertas de escritorio "
+        "multiplataforma) retomaron esta línea de trabajo. Publicar la versión estable de Umbral "
+        "la haría visible."
     ),
     "Forward Deployed Engineer": (
-        "La mitad de los commits entrega soluciones completas (interfaz, API o MCP, integraciones "
-        "con LLM y datos, despliegue): Prismal, Umbral, agentkit, agentlens, mcphost. Un "
-        "despliegue de referencia en vivo con un caso de estudio tipo cliente lo haría visible."
+        "Más de la mitad de los commits entrega soluciones completas (interfaz, API o MCP, "
+        "integraciones con LLM y datos, despliegue): Prismal, Umbral, framedown, agentkit, "
+        "agentlens, mcphost. Un despliegue de referencia en vivo con un caso de estudio tipo "
+        "cliente lo haría visible."
     ),
 }

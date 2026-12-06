@@ -875,8 +875,9 @@ def build(workdir: Path, as_of: date, jobs: int) -> dict:
 # `web/dev_dashboard_data.OPPORTUNITY_ES`).
 OPPORTUNITY: dict[str, str] = {
     "AI Engineer": (
-        "Strongest momentum and little exposure for its size: tag Umbral releases, publish "
-        "reflex-agentlens, and turn the LangChain/LangGraph labs into public write-ups."
+        "Strongest momentum and little exposure for its size: promote Umbral v0.1.0 from RC to "
+        "stable, publish reflex-agentlens, and showcase framedown alongside the LangChain/LangGraph "
+        "labs."
     ),
     "Full-stack Engineer": (
         "The public face: 37 Reflex components on PyPI and silverpoint's 13 npm packages for "
@@ -896,13 +897,13 @@ OPPORTUNITY: dict[str, str] = {
         "it visible again."
     ),
     "Systems & Linux": (
-        "Umbral (Go) and vigia-eew (cross-platform desktop alerts) restarted this line of work. "
-        "Tagged Umbral releases would surface it."
+        "Umbral (Go, with v0.1.0 release candidates) and vigia-eew (cross-platform desktop alerts) "
+        "restarted this line of work. Publishing the stable Umbral release would surface it."
     ),
     FDE: (
-        "Half of all commits ship complete solutions (interface, API or MCP, LLM and data "
-        "integrations, deployment): Prismal, Umbral, agentkit, agentlens, mcphost. A live "
-        "reference deployment with a client-style case study would make it visible."
+        "Over half of all commits ship complete solutions (interface, API or MCP, LLM and data "
+        "integrations, deployment): Prismal, Umbral, framedown, agentkit, agentlens, mcphost. A "
+        "live reference deployment with a client-style case study would make it visible."
     ),
 }
 
