@@ -44,6 +44,7 @@ NAV_ITEMS = [
     ({"en": "Home", "es": "Inicio"}, "/"),
     ({"en": "Resume", "es": "Currículum"}, "/resume"),
     ({"en": "Portfolio", "es": "Portafolio"}, "/portfolio"),
+    ({"en": "Presentations", "es": "Presentaciones"}, "/presentations"),
     ({"en": "Blog", "es": "Blog"}, "/blog"),
     ({"en": "Dev Dashboard Stats", "es": "Estadísticas de desarrollo"}, "/dev-dashboard-stats"),
 ]

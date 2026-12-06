@@ -13,6 +13,7 @@ from web.components.home_sections import profile_section, projects_section
 from web.components.layout import page_shell
 from web.components.packages_sections import packages_section
 from web.components.portfolio_sections import repositories_section
+from web.components.presentations import presentations_section
 from web.components.resume_sections import (
     certifications_section,
     education_section,
@@ -25,6 +26,7 @@ from web.components.skills_chart import skills_chart_section
 from web.components.theme import themed
 from web.cv_api import create_cv_api
 from web.i18n import LANGS, localize, page_title, t
+from web.states.presentations_state import PresentationsState
 
 # --------------------------------------------------------------------------- #
 # Pages: one per navbar entry, each on its own route, in English and in Spanish
@@ -117,6 +119,7 @@ def not_found_page() -> rx.Component:
                 sp_button("Home", href="/", label="Go to the home page"),
                 sp_button("Resume", href="/resume", label="Go to the resume"),
                 sp_button("Portfolio", href="/portfolio", label="Go to the portfolio"),
+                sp_button("Presentations", href="/presentations", label="Go to presentations"),
                 sp_button(
                     "Dev Dashboard Stats",
                     href="/dev-dashboard-stats",
@@ -128,6 +131,9 @@ def not_found_page() -> rx.Component:
                 sp_button("Inicio", href="/es", label="Ir a la página de inicio"),
                 sp_button("Currículum", href="/es/resume", label="Ir al currículum"),
                 sp_button("Portafolio", href="/es/portfolio", label="Ir al portafolio"),
+                sp_button(
+                    "Presentaciones", href="/es/presentations", label="Ir a las presentaciones"
+                ),
                 sp_button(
                     "Estadísticas de desarrollo",
                     href="/es/dev-dashboard-stats",
@@ -172,6 +178,15 @@ def cv_page(lang: str = "en") -> rx.Component:
         cv_page_content(lang),
         active="/resume",
         route="/cv",
+        lang=lang,
+    )
+
+
+def presentations_page(lang: str = "en") -> rx.Component:
+    """`/presentations` — interactive Marp decks, PDF slides, and video talks."""
+    return page_shell(
+        presentations_section(lang),
+        active="/presentations",
         lang=lang,
     )
 
@@ -403,6 +418,7 @@ _PAGES = [
     ("/resume", resume_page, "Resume", "Currículum"),
     ("/cv", cv_page, "CV", "CV"),
     ("/portfolio", portfolio_page, "Portfolio", "Portafolio"),
+    ("/presentations", presentations_page, "Presentations", "Presentaciones"),
     (
         "/dev-dashboard-stats",
         dev_dashboard_page,
@@ -428,10 +444,12 @@ def _in_language(page, lang: str):
 
 for _route, _page, _title_en, _title_es in _PAGES:
     for _lang in LANGS:
+        _on_load = PresentationsState.sync_from_query if _route == "/presentations" else None
         app.add_page(
             _in_language(_page, _lang),
             route=localize(_route, _lang),
             title=page_title(_lang, _title_en, _title_es),
+            on_load=_on_load,
         )
 
 # Reflex serves the "404" route for every unknown path.
