@@ -23,6 +23,7 @@ from web.components.resume_sections import (
 )
 from web.components.skills_chart import skills_chart_section
 from web.components.theme import themed
+from web.cv_api import create_cv_api
 from web.i18n import LANGS, localize, page_title, t
 
 # --------------------------------------------------------------------------- #
@@ -380,6 +381,9 @@ app = rx.App(
 # One silverpoint provider around every page: ground, substrate and the site
 # palette reach each chart and component without repeating them.
 app.extra_app_wraps[(10, "SilverpointProvider")] = lambda _stateful: themed()
+
+# On-demand dynamic CV PDF endpoint (`GET /api/cv.pdf`) mounted on Reflex's Starlette API.
+app.api_transformer = create_cv_api()
 
 # Google Analytics 4, mounted once above the pages. Settings live in
 # `google_analytics.toml`; the measurement id comes from the

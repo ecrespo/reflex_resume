@@ -21,7 +21,7 @@ from reflex_silverpoint_react import (
 )
 
 from ..cv_builder import build_cv, cv_filename, cv_static_url
-from ..cv_profiles import CV_PROFILES
+from ..cv_profiles import CV_PROFILES, OPTIONAL_SECTIONS, SECTION_LABELS
 from ..i18n import localize, pick, t
 from ..states.cv_state import CVState as S
 
@@ -95,7 +95,7 @@ def cv_download_strip(lang: str = "en") -> rx.Component:
 
 def _pdf_toolbar(lang: str) -> rx.Component:
     """Compact PDFSlick navigation and zoom toolbar."""
-    pdf_url = S.pdf_url_es if lang == "es" else S.pdf_url_en
+    download_url = S.pdf_download_url_es if lang == "es" else S.pdf_download_url_en
     pdf_name = S.pdf_filename_es if lang == "es" else S.pdf_filename_en
     return rx.el.div(
         rx.el.div(
@@ -158,7 +158,7 @@ def _pdf_toolbar(lang: str) -> rx.Component:
                         "resume_download",
                         {"role": S.role, "lang": lang, "file_name": pdf_name},
                     ),
-                    rx.download(url=pdf_url, filename=pdf_name),
+                    rx.download(url=download_url, filename=pdf_name),
                 ],
                 label=t(lang, "Download current CV as PDF", "Descargar el CV actual en PDF"),
             ),
@@ -187,6 +187,7 @@ def _pdf_viewer(lang: str) -> rx.Component:
         rx.el.div(
             pdf_slick(
                 url=pdf_url,
+                key=pdf_url,
                 scale_value="page-width",
                 show_thumbnails=S.pdf_show_thumbnails,
                 command=S.pdf_command,
@@ -426,8 +427,62 @@ def _web_preview(lang: str) -> rx.Component:
     )
 
 
+def _section_customizer(lang: str) -> rx.Component:
+    """Toggle CV sections on/off; default sections use static CDN PDFs, custom sets hit `/api/cv.pdf`."""
+    return rx.el.div(
+        rx.el.div(
+            rx.el.span(
+                t(lang, "Sections:", "Secciones:"),
+                class_name="text-xs font-semibold uppercase tracking-wide text-[#3E6A5E]",
+            ),
+            rx.cond(
+                S.is_custom_sections,
+                rx.el.span(
+                    t(lang, "Dynamic PDF (custom)", "PDF dinámico (personalizado)"),
+                    class_name="text-xs italic text-[#2F6F86]",
+                ),
+                rx.el.span(
+                    t(lang, "Standard ATS preset", "Preajuste ATS estándar"),
+                    class_name="text-xs text-[#5C7B71]",
+                ),
+            ),
+            rx.cond(
+                S.is_custom_sections,
+                sp_button(
+                    t(lang, "Reset sections", "Restablecer secciones"),
+                    size="sm",
+                    on_click=S.reset_sections,
+                    label=t(lang, "Reset CV sections to defaults", "Restablecer secciones del CV"),
+                ),
+                rx.fragment(),
+            ),
+            class_name="flex flex-wrap items-center gap-3 mb-2",
+        ),
+        rx.el.div(
+            *[
+                rx.el.button(
+                    pick(SECTION_LABELS[sec], lang),
+                    type="button",
+                    on_click=S.toggle_section(sec),
+                    data_section=sec,
+                    aria_pressed=S.selected_sections.contains(sec),
+                    class_name=rx.cond(
+                        S.selected_sections.contains(sec),
+                        "px-2.5 py-1 text-xs rounded border border-[#1F3D36] bg-[#1F3D36] text-white cursor-pointer transition-colors",
+                        "px-2.5 py-1 text-xs rounded border border-[#5C7B71]/50 bg-[#FBF8EF] text-[#3E6A5E] hover:border-[#1F3D36] cursor-pointer transition-colors",
+                    ),
+                )
+                for sec in OPTIONAL_SECTIONS
+            ],
+            class_name="flex flex-wrap gap-1.5",
+        ),
+        id="cv-section-customizer",
+        class_name="mb-4 p-3 rounded-lg border border-[#5C7B71]/35 bg-[#DFF1EC]/40 no-print",
+    )
+
+
 def cv_page_content(lang: str = "en") -> rx.Component:
-    """Main body of `/cv` and `/es/cv`: role selector, PDFSlick viewer and web preview."""
+    """Main body of `/cv` and `/es/cv`: role selector, section customizer, PDFSlick viewer and web preview."""
     return rx.el.section(
         rx.el.div(
             rx.el.div(
@@ -438,10 +493,10 @@ def cv_page_content(lang: str = "en") -> rx.Component:
                 rx.el.p(
                     t(
                         lang,
-                        "Select an engineering profile from Dev Dashboard Stats to view and "
-                        "download its ATS-friendly PDF.",
+                        "Select an engineering profile from Dev Dashboard Stats to view, "
+                        "customize and download its ATS-friendly PDF.",
                         "Selecciona un perfil de ingeniería de Estadísticas de desarrollo para "
-                        "visualizar y descargar su PDF compatible con ATS.",
+                        "visualizar, personalizar y descargar su PDF compatible con ATS.",
                     ),
                     class_name="text-sm text-[#3E6A5E] mt-1",
                 ),
@@ -475,8 +530,9 @@ def cv_page_content(lang: str = "en") -> rx.Component:
                 ),
                 class_name="flex flex-wrap items-end gap-3",
             ),
-            class_name="flex flex-wrap items-end justify-between gap-4 mb-6 no-print",
+            class_name="flex flex-wrap items-end justify-between gap-4 mb-4 no-print",
         ),
+        _section_customizer(lang),
         rx.cond(S.view_mode == "pdf", _pdf_viewer(lang), _web_preview(lang)),
         id="cv-page",
         class_name="container mx-auto max-w-5xl",

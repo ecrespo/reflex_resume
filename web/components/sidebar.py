@@ -1,8 +1,6 @@
 import reflex as rx
-import reflex_google_analytics_reactjs as rga
 from reflex_silverpoint_react import sp_avatar, sp_button, sp_card, sp_drawer
 
-from ..cv_builder import cv_filename, cv_static_url
 from ..i18n import LANG_NAMES, LANGS, localize, t
 from ..states.resume_state import ResumeState
 
@@ -151,34 +149,16 @@ def sidebar_content(lang: str = "en", route: str = "/") -> rx.Component:
             rel="noopener noreferrer",
             class_name=_LINK_CARD,
         ),
-        # Résumé download
+        # Role-tailored CV viewer & downloads
         rx.el.div(
-            # SpButton forwards no `download` attribute, so the file name comes
-            # from rx.download instead of an <a download>.
             sp_button(
-                t(lang, "Download Resume", "Descargar currículum"),
-                block=True,
-                on_click=[
-                    rga.event(
-                        "resume_download",
-                        {
-                            "role": "general",
-                            "lang": lang,
-                            "file_name": cv_filename("general", lang),
-                        },
-                    ),
-                    rx.download(
-                        url=cv_static_url("general", lang),
-                        filename=cv_filename("general", lang),
-                    ),
-                ],
-            ),
-            rx.el.a(
-                t(lang, "View CV by role →", "Ver CV por rol →"),
+                t(lang, "View CV by Role", "Ver CV por rol"),
                 href=localize("/cv", lang),
-                class_name=(
-                    "block text-center text-xs font-medium text-[#2F6F86] "
-                    "hover:text-[#1F3D36] hover:underline mt-2"
+                block=True,
+                label=t(
+                    lang,
+                    "View and download role-tailored CVs",
+                    "Ver y descargar CVs por rol",
                 ),
             ),
             class_name="w-full px-4",

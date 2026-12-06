@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | `PROPOSED 2026-12-05` · prerequisite data gaps resolved (`CONTACT_DATA`, `skills_data`, `WORK_EXPERIENCE_META`, `certifications_for_profile`) |
+| **Status** | `IMPLEMENTED 2026-12-05` · Phases 1–3 completed and Playwright-validated |
 | **Author** | Ernesto Crespo |
 | **Date** | 2026-12-05 |
 | **Routes** | `/resume` (role selector & download bar) · `/cv` & `/es/cv` (interactive bilingual preview & `@media print`) |
@@ -221,8 +221,8 @@ Automated inspection of `https://www.linkedin.com/in/ernestocrespo/` confirmed t
 - [x] `2.3` Register `/cv` & `/es/cv` in `web/web.py`, add the role download strip to `/resume`, and update `web/components/sidebar.py` (language-aware General PDF + `/cv` link). _Requirements: R3.1, R3.2_
 - [x] `2.4` Validate live with Playwright on `/resume`, `/cv`, and `/es/cv`, verify `pytest`/`ruff`/`bandit`/`reflex compile`, and commit Phase 2. _Requirements: R3.1–R3.3, R5.1_
 
-### Phase 3 — Dynamic On-Demand PDF Customizer API (Railway FastAPI)
-- [ ] `3.1` Create `web/cv_api.py` exposing `GET /api/cv.pdf` (`role`, `lang`, `sections`) with strict parameter validation and cached Typst PDF compilation. _Requirements: R4.1, R4.2_
-- [ ] `3.2` Register the route on Reflex's FastAPI app (`web/web.py`) and wire the custom-section dynamic download button in `web/components/cv_preview.py` (falling back to static PDFs when all default sections are selected). _Requirements: R3.3, R4.1_
-- [ ] `3.3` Add `tests/test_cv_api.py` covering valid downloads, caching, custom section subsets, and `400` error handling. _Requirements: R4.1, R4.2, R5.1_
-- [ ] `3.4` Mark spec `IMPLEMENTED`, run full verification (`pytest`, `ruff`, `bandit`, `uv lock --check`, `reflex compile`), and commit Phase 3. _Requirements: R5.1_
+### Phase 3 — Dynamic On-Demand PDF Customizer API (Railway Starlette)
+- [x] `3.1` Create `web/cv_api.py` exposing `GET /api/cv.pdf` (`role`, `lang`, `sections`, `download`) with strict parameter validation and cached Typst PDF compilation. _Requirements: R4.1, R4.2_
+- [x] `3.2` Register the route via `app.api_transformer = create_cv_api()` in `web/web.py`, fix `pdf_slick` remounting (`key=pdf_url`) on role/section changes, add section toggles to `/cv`, and replace sidebar download button with `View CV by Role`. _Requirements: R3.3, R4.1_
+- [x] `3.3` Add `tests/test_cv_api.py` covering valid downloads, custom section subsets, and `400` error handling. _Requirements: R4.1, R4.2, R5.1_
+- [x] `3.4` Mark spec `IMPLEMENTED`, validate role switching + dynamic `/api/cv.pdf` live with Playwright, run full verification (`pytest`, `ruff`, `bandit`, `uv lock --check`, `reflex compile`), and commit Phase 3. _Requirements: R5.1_
